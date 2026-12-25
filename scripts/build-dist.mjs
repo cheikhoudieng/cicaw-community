@@ -50,10 +50,35 @@ const builtRegistry = {
       mkdirSync(dirname(dst), { recursive: true });
       cpSync(srcFile, dst);
     }
+
+    let previewImageUrl =
+      typeof t.preview_image_url === 'string' && t.preview_image_url.trim().startsWith('https://')
+        ? t.preview_image_url.trim()
+        : undefined;
+
+    if (typeof t.cover === 'string' && t.cover.trim()) {
+      const coverSrc = resolve(ROOT, t.cover.trim());
+      const extMatch = t.cover.trim().toLowerCase().match(/\.(png|jpg|jpeg|webp)$/);
+      if (extMatch && existsSync(coverSrc)) {
+        const ext = extMatch[1];
+        const coverVerRel = `templates/${t.slug}/${t.version}/cover.${ext}`;
+        const coverLatestRel = `templates/${t.slug}/cover.${ext}`;
+        for (const rel of [coverVerRel, coverLatestRel]) {
+          const dst = resolve(DIST, rel);
+          mkdirSync(dirname(dst), { recursive: true });
+          cpSync(coverSrc, dst);
+        }
+        if (PUBLIC_BASE) {
+          previewImageUrl = `${PUBLIC_BASE}/${coverVerRel}`;
+        }
+      }
+    }
+
     return {
       ...t,
       manifest: versionedRel,
       sha256,
+      ...(previewImageUrl ? { preview_image_url: previewImageUrl } : {}),
       ...(PUBLIC_BASE ? { manifest_url: `${PUBLIC_BASE}/${versionedRel}` } : {}),
     };
   }),
@@ -73,6 +98,10 @@ writeFileSync(
     '  Content-Type: application/javascript; charset=utf-8',
     '',
     '/templates/*/*/*.json',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '  Access-Control-Allow-Origin: *',
+    '',
+    '/templates/*/*/cover.*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '  Access-Control-Allow-Origin: *',
     '',

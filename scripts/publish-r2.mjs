@@ -28,13 +28,17 @@ function walk(dir) {
 function isVersionedArtifact(rel) {
   return (
     /^plugins\/[^/]+\/[^/]+\/plugin\.js$/.test(rel) ||
-    /^templates\/[^/]+\/[^/]+\/template\.json$/.test(rel)
+    /^templates\/[^/]+\/[^/]+\/template\.json$/.test(rel) ||
+    /^templates\/[^/]+\/[^/]+\/cover\.(?:png|jpg|jpeg|webp)$/.test(rel)
   );
 }
 
 function contentTypeFor(rel) {
   if (rel.endsWith('.js')) return 'application/javascript; charset=utf-8';
   if (rel.endsWith('.json')) return 'application/json; charset=utf-8';
+  if (rel.endsWith('.png')) return 'image/png';
+  if (rel.endsWith('.jpg') || rel.endsWith('.jpeg')) return 'image/jpeg';
+  if (rel.endsWith('.webp')) return 'image/webp';
   return 'application/octet-stream';
 }
 

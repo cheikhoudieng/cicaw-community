@@ -78,19 +78,62 @@ export default {
 - **Navigation**: prefer `latestCtx?.navigate(href)` when available; guard external URLs with `https://` and `rel="noopener noreferrer"`.
 - **Collections**: if reading workspace data, use `ctx.collections` / `ctx.site` (never hardcode a `site_key`).
 
-## 4. Security Rules (CI-Enforced + Review)
+## 4. Runtime Context (`ctx`), Collections & Multi-Page
+
+| Property / Method | Behavior |
+|---|---|
+| `ctx.props` | Merged node properties (`data.*` + defaults from `manifest.components.<Name>.props`). |
+| `ctx.state` / `ctx.setState(patch)` | Screen-local reactive `$local` store, filtered by `capabilities.state.read` / `write`. |
+| `ctx.settings` | Workspace-level plugin settings matching `settingsSchema`. |
+| `ctx.params` | Frozen route + query params for the active screen (e.g. `/produit/:slug` → `ctx.params.slug`, `?tab=specs` → `ctx.params.tab`). |
+| `ctx.location` | Frozen reactive URL snapshot: `{ pathname, search }`. Updates on SPA navigation and triggers `update(ctx)`. |
+| `ctx.site` | Read-only site metadata: `{ siteKey, apiBaseUrl, workspaceSlug }`. **NEVER hardcode a `site_key`.** |
+| `ctx.collections` | Built-in Collections client (no hardcoded `site_key` needed): see below. |
+| `ctx.emit(eventName, payload?)` | Fires the SDUI action bound to `data.<eventName>` on the node. |
+| `ctx.navigate(route, opts?)` | SPA route navigation inside the workspace (requires `'navigate'` in `capabilities.actions.emit`). |
+| `ctx.trackGoal(goalKey, opts?)` | Tracks a workspace conversion goal `{ value?, eventId? }` via `POST /_cicaw/events` (requires `'track_goal'` in `capabilities.actions.emit`). |
+
+### Using `ctx.collections`
+- **List items**:
+  ```js
+  const res = await ctx.collections.list('products', {
+    page: 1,
+    perPage: 12,
+    q: '',
+    filters: { featured: true }, // supports __eq, __ne, __gt, __gte, __lt, __lte, __contains, __in, __has
+    sort: 'sort_order',          // or '-created_at', 'data.price', '-data.price'
+    fields: ['title', 'price', 'image'],
+  });
+  // Exact response: { collection, total, page, per_page, items: [{ id, slug, status, sort_order, data, created_at, updated_at }] }
+  // User fields always live inside item.data (e.g. item.data.title)
+  ```
+- **Get single item**: `const item = await ctx.collections.get('products', ctx.params.slug);`
+- **Public append** (requires `write_access === 'public_append'` on the collection):
+  ```js
+  try {
+    await ctx.collections.append('leads', { name, email, message }, { turnstileToken });
+  } catch (err) {
+    // Always display err?.message — it carries the exact validation error
+    statusEl.textContent = err?.message || 'Erreur lors de l’envoi.';
+  }
+  ```
+
+### Responsive CSS Tip (Studio Preview + Live Site)
+Pair `@container (max-width: 768px)` with `@media (max-width: 768px)` so components adapt accurately in both Cicaw Studio's Mobile preview frame and real mobile browsers.
+
+## 5. Security Rules (CI-Enforced + Review)
 
 - **Forbidden APIs** (CI fails): `eval(`, `new Function(`, `BroadcastChannel`, `indexedDB`, `XMLHttpRequest`, `importScripts`.
 - **Never** use `innerHTML` or `outerHTML` with props or fetched data. Build DOM nodes with `document.createElement` and assign text with `textContent`.
 - **Validate URLs** before assigning `href` / `src` (allow `https://`, `mailto:`, `tel:`, `#anchor`, or relative `/path`; reject `javascript:` and `data:text/html`).
 - **No external runtime imports** (keep `plugin.js` 100% self-contained ESM with zero dependencies).
 
-## 5. Runtime Choice
+## 6. Runtime Choice
 
 - **`native-esm`**: best for UI blocks, banners, FAQs, floating widgets, hero/services sections (fast, uses `--cw-*` theme variables, supports `slots` and `styleParts`).
 - **`sandbox-iframe`**: use when executing untrusted third-party embeds or anything needing strict opaque-origin isolation.
 
-## 6. Immutable Versioning & Verification
+## 7. Immutable Versioning & Verification
 
 Once a version is published on `plugins.cicaw.com/community/`, **never modify it in place**.
 Always bump SemVer (`PATCH` bugfix, `MINOR` backward-compatible feature, `MAJOR` breaking change) in `registry.json`, `meta.json`, and `plugin.js`.

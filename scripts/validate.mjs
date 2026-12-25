@@ -82,6 +82,13 @@ for (const entry of registry.templates) {
   }
   assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);
+  if (entry.cover !== undefined) {
+    assert.match(String(entry.cover), /\.(?:png|jpg|jpeg|webp)$/i, `cover doit être .png/.jpg/.jpeg/.webp pour ${entry.slug}`);
+    assert.ok(existsSync(resolve(ROOT, entry.cover)), `Fichier cover manquant : ${entry.cover}`);
+  }
+  if (entry.preview_image_url !== undefined) {
+    assert.match(String(entry.preview_image_url), /^https:\/\//, `preview_image_url doit commencer par https:// pour ${entry.slug}`);
+  }
   console.log(`PASS template ${entry.slug}@${entry.version}`);
 }
 
