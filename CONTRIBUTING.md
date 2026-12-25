@@ -2,12 +2,14 @@
 
 Merci de contribuer à l'écosystème communautaire Cicaw !
 
+Pour un tutoriel complet avec exemple copiable (`plugin.js`, `slots`, `styleParts`, `props`, `--cw-*`), consultez **[`docs/PLUGIN_GUIDE.md`](./docs/PLUGIN_GUIDE.md)**.
+
 ## 1. Ajouter un plugin (`plugins/<slug>/`)
 
 1. Créez un dossier `plugins/<slug>/` en `kebab-case` (ex. `plugins/whatsapp-float-button/`).
 2. Ajoutez `plugin.js` (module ESM avec `export default { manifestVersion: 1, id, name, version, components, ... }`).
 3. Ajoutez `meta.json` avec :
-   - `slug`, `id`, `name`, `description`, `version` (semver `x.y.z`)
+   - `slug`, `id` (`community/<slug>`), `name`, `description`, `version` (SemVer `x.y.z`)
    - `author` (`{ name, github }`)
    - `category` (`ui`, `commerce`, `forms`, `analytics`, `media`, `payments`, `utility`)
    - `runtime` (`native-esm` | `sandbox-iframe` | `action`)
@@ -16,11 +18,16 @@ Merci de contribuer à l'écosystème communautaire Cicaw !
 4. Ajoutez l'entrée correspondante dans `registry.json` (`plugins[]`).
 
 ### Règles de sécurité obligatoires
-- **Jamais** de clé API, token ou `site_key` codé en dur (utilisez `ctx.site` et `settingsSchema`).
+- **Jamais** de clé API, token ou `site_key` codé en dur (utilisez `ctx.site` et `props`).
 - **Jamais** de `eval`, `new Function`, ni d'API interdites (`BroadcastChannel`, `indexedDB`, `caches`, `WebSocket`, `XMLHttpRequest`, `importScripts`).
 - **Évitez** `innerHTML` avec des données dynamiques : préférez `document.createElement` + `textContent`.
 - Déclarez uniquement les hôtes strictement nécessaires dans `capabilities.network.allowedHosts` (HTTPS uniquement).
 - Préfixez vos classes CSS avec un identifiant unique et utilisez les variables `var(--cw-*)` avec fallback.
+
+### Versioning immuable (SemVer + `sha256`)
+Les fichiers publiés sur `https://plugins.cicaw.com/community/plugins/<slug>/<version>/plugin.js` sont mis en cache de façon **immuable** (`max-age=31536000, immutable`).
+- La CI refuse automatiquement d'écraser une version déjà publiée dont le `sha256` diffère.
+- Pour toute modification, incrémentez `version` dans **les 3 fichiers** : `registry.json`, `meta.json` et `plugin.js`.
 
 ## 2. Ajouter un template (`templates/<slug>/`)
 
@@ -41,7 +48,11 @@ Merci de contribuer à l'écosystème communautaire Cicaw !
 ## 3. Vérifier avant de soumettre la PR
 
 ```bash
-node scripts/validate.mjs
+npm run validate
+node scripts/build-dist.mjs
+DRY_RUN=1 node scripts/publish-r2.mjs
 ```
 
-La CI GitHub Actions exécute automatiquement cette validation sur chaque Pull Request.
+La CI GitHub Actions exécute automatiquement :
+- `validate.yml` sur chaque Pull Request.
+- `publish.yml` à chaque fusion sur `main` (validation → build `dist/` avec `sha256` → garde-fou d'immuabilité → upload R2 sur `plugins.cicaw.com/community/`).

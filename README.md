@@ -1,8 +1,8 @@
 # Cicaw Community — Plugins & Templates
 
-Registre communautaire public de **plugins ESM** et de **templates de sites** pour [Cicaw SDUI](https://dash.cicaw.com).
+Registre communautaire public de **plugins ESM** et de **templates de sites** pour [Cicaw SDUI](https://dash.cicaw.com), publié automatiquement sur **`https://plugins.cicaw.com/community/`**.
 
-> **Public community registry** of ESM plugins and workspace templates for Cicaw SDUI.
+> **Public community registry** of ESM plugins and workspace templates for Cicaw SDUI, automatically published to `https://plugins.cicaw.com/community/`.
 
 ---
 
@@ -10,7 +10,9 @@ Registre communautaire public de **plugins ESM** et de **templates de sites** po
 
 ```text
 cicaw-community/
-├── registry.json                    # Index JSON des plugins et templates approuvés
+├── registry.json                    # Index source des plugins et templates approuvés
+├── docs/
+│   └── PLUGIN_GUIDE.md              # Guide développeur complet (manifeste, exemples, sécurité)
 ├── plugins/
 │   └── <slug>/
 │       ├── meta.json                # Métadonnées (nom, auteur, version, permissions, entrée)
@@ -20,32 +22,43 @@ cicaw-community/
 │       ├── template.json            # Manifeste de template (sections, paramètres, thème, pages)
 │       └── README.md                # Présentation et prérequis
 ├── scripts/
-│   └── validate.mjs                 # Validation automatique (zéro dépendance)
+│   ├── validate.mjs                 # Validation automatique (zéro dépendance)
+│   ├── build-dist.mjs               # Build immuable + empreintes sha256
+│   └── publish-r2.mjs               # Publication R2 avec garde-fou anti-écrasement
 └── .github/
     ├── PULL_REQUEST_TEMPLATE.md
-    └── workflows/validate.yml       # CI lancée sur chaque Pull Request
+    └── workflows/
+        ├── validate.yml             # CI lancée sur chaque Pull Request
+        └── publish.yml              # Publication automatique sur R2 à chaque push sur main
 ```
 
 ---
 
 ## Utiliser un plugin dans Cicaw
 
-1. Ouvrez votre site dans **Cicaw Studio** → **Plugins & Marketplace**.
-2. Ajoutez l'URL HTTPS publique du module `plugin.js` (par ex. via GitHub Pages ou un CDN JSDelivr :
-   `https://cdn.jsdelivr.net/gh/cheikhoudieng/cicaw-community@main/plugins/example-promo-banner/plugin.js`).
-3. Cicaw inspecte automatiquement le manifeste (`manifestVersion: 1`), ses composants, `props`, `events`, `styleParts`, `slots` et permissions (`capabilities`).
+Aucune visite sur GitHub n'est nécessaire pour les utilisateurs finaux :
+
+1. Ouvrez votre site dans **Cicaw Studio** → **Plugins** → onglet **Bibliothèque**.
+2. Les plugins communautaires apparaissent automatiquement avec le badge **Communauté**.
+3. Cliquez sur **Installer** — Cicaw charge et vérifie le bundle depuis `https://plugins.cicaw.com/community/plugins/<slug>/<version>/plugin.js`.
+
+Endpoints publics :
+- Registre : `https://plugins.cicaw.com/community/registry.json` (inclut `sha256` et URL versionnée)
+- Plugin versionné (immuable) : `https://plugins.cicaw.com/community/plugins/<slug>/<version>/plugin.js`
 
 ---
 
 ## Contribuer
 
-Les contributions sont les bienvenues ! Consultez [CONTRIBUTING.md](./CONTRIBUTING.md) pour :
-- Les règles de structure et de nommage (`kebab-case`)
-- Les règles de sécurité obligatoires (zéro secret, zéro `eval`/`new Function`, zéro `innerHTML` avec données non fiables)
-- La validation locale avant ouverture de Pull Request :
+- **[Guide complet de création de plugins](./docs/PLUGIN_GUIDE.md)** — exemples copiables (`native-esm` et `sandbox-iframe`), `slots`, `styleParts`, `props`, variables `--cw-*`, sécurité et versioning.
+- **[Guide de contribution](./CONTRIBUTING.md)** — règles PR, templates et checklist.
+
+Validation locale avant ouverture de Pull Request :
 
 ```bash
 npm run validate
+node scripts/build-dist.mjs
+DRY_RUN=1 node scripts/publish-r2.mjs
 ```
 
 ---
