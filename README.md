@@ -52,6 +52,7 @@ Endpoints publics :
 
 - **[Guide complet de création de plugins](./docs/PLUGIN_GUIDE.md)** — exemples copiables (`native-esm` et `sandbox-iframe`), `slots`, `styleParts`, `props`, variables `--cw-*`, sécurité et versioning.
 - **[Guide de contribution](./CONTRIBUTING.md)** — règles PR, templates et checklist.
+- **Pour les IA (`AGENTS.md` & `.agents/skills/`)** : lire [`AGENTS.md`](./AGENTS.md) puis la skill adaptée (`cicaw-plugin-author`, `cicaw-template-author`, `cicaw-ui-craft`).
 
 Validation locale avant ouverture de Pull Request :
 
