@@ -68,7 +68,11 @@ for (const entry of registry.templates) {
   assert.equal(tpl.schema_version, 1, `template.schema_version doit être 1 dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.pages) && tpl.pages.length > 0, `pages doit contenir au moins 1 page dans ${entry.slug}`);
   for (const page of tpl.pages) {
-    assert.match(String(page?.tree?.type || ''), /^[A-Z][A-Za-z0-9]*$/, `page.tree.type doit être un composant Cicaw en PascalCase (ex. Column, Container) dans ${entry.slug}`);
+    assert.match(
+      String(page?.tree?.type || ''),
+      /^(?:[A-Z][A-Za-z0-9]*|ext:[a-z0-9_.-]+\/[a-z0-9_.-]+#[A-Z][A-Za-z0-9]*)$/,
+      `page.tree.type doit être un composant PascalCase ou ext:<plugin_id>#<Comp> dans ${entry.slug}`
+    );
   }
   assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);

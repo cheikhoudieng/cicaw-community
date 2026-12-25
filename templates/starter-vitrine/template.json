@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "template_id": "comm_starter-vitrine",
-  "snapshot_version": 3,
-  "exported_at": "2026-12-25T12:55:00Z",
+  "snapshot_version": 4,
+  "exported_at": "2026-12-25T13:00:00Z",
   "slug": "starter-vitrine",
   "name": "Vitrine Essentielle",
-  "description": "Modèle de site vitrine épuré prêt à installer (hero, services, contact et pied de page) avec paramètres personnalisables.",
-  "version": "1.2.0",
+  "description": "Modèle de site vitrine autonome avec plugin UI intégré (hero, 3 services, contact) — fonctionne sans aucun composant natif.",
+  "version": "1.3.0",
   "category": "business",
   "author": {
     "name": "Cicaw Community",
@@ -18,7 +18,7 @@
     "theme_and_branding": true,
     "collections_schema": false,
     "collections_data": false,
-    "plugins_and_media": false,
+    "plugins_and_media": true,
     "goals": false
   },
   "parameters": [
@@ -77,217 +77,76 @@
     }
   },
   "reserved_prefixes": [],
+  "plugins": [
+    {
+      "plugin_id": "community/starter-ui",
+      "url": "https://plugins.cicaw.com/community/plugins/starter-ui/1.0.0/plugin.js",
+      "name": "Starter UI (Vitrine)",
+      "description": "Sections vitrine prêtes à l’emploi (hero, grille de services, contact) autonomes en native-esm.",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/starter-ui",
+        "name": "Starter UI (Vitrine)",
+        "description": "Sections vitrine prêtes à l’emploi (hero, grille de services, contact) autonomes en native-esm.",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": { "read": [], "write": [] },
+          "actions": { "emit": ["navigate", "toast"] },
+          "network": { "allowedHosts": [] }
+        },
+        "components": {
+          "StarterVitrine": {
+            "runtime": "native-esm",
+            "label": "Vitrine Complète",
+            "description": "Page vitrine complète responsive (Hero, 3 services, Contact).",
+            "category": "Marketing",
+            "slots": ["extra"],
+            "styleParts": ["hero", "title", "subtitle", "cta", "services", "footer"],
+            "props": [
+              { "name": "brandName", "label": "Nom de votre activité", "type": "string", "default": "Ma Boutique" },
+              { "name": "tagline", "label": "Accroche", "type": "string", "default": "Des services simples, rapides et accessibles." },
+              { "name": "primaryColor", "label": "Couleur principale", "type": "color", "default": "#0f766e" },
+              { "name": "ctaLabel", "label": "Texte du bouton", "type": "string", "default": "Nous contacter" },
+              { "name": "contactEmail", "label": "Email de contact", "type": "string", "default": "contact@example.com" },
+              { "name": "whatsapp", "label": "Numéro WhatsApp", "type": "string", "default": "+221770000000" }
+            ],
+            "events": ["onCtaClick"]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": { "read": [], "write": [] },
+        "actions": { "emit": ["navigate", "toast"] },
+        "network": { "allowedHosts": [] }
+      },
+      "settings": {}
+    }
+  ],
   "pages": [
     {
       "slug": "home",
       "name": "Accueil",
       "status": "published",
       "tree": {
-        "type": "Column",
+        "type": "ext:community/starter-ui#StarterVitrine",
         "data": {
-          "id": "root",
-          "gap": 0,
-          "style": {
-            "backgroundColor": "#ffffff",
-            "minHeight": "100vh",
-            "width": "100%"
-          },
-          "children": [
-            {
-              "type": "Box",
-              "data": {
-                "id": "hero_section",
-                "style": {
-                  "backgroundColor": "#f8fafc",
-                  "borderBottom": "1px solid #e2e8f0",
-                  "padding": "72px 24px",
-                  "width": "100%"
-                },
-                "children": [
-                  {
-                    "type": "Container",
-                    "data": {
-                      "id": "hero_container",
-                      "size": "md",
-                      "style": {
-                        "margin": "0 auto"
-                      },
-                      "children": [
-                        {
-                          "type": "Column",
-                          "data": {
-                            "id": "hero_inner",
-                            "align": "center",
-                            "gap": 16,
-                            "children": [
-                              {
-                                "type": "Heading",
-                                "data": {
-                                  "id": "hero_title",
-                                  "level": 1,
-                                  "text": "{{param.brand_name}}",
-                                  "align": "center",
-                                  "color": "#0f172a",
-                                  "style": {
-                                    "margin": 0
-                                  }
-                                }
-                              },
-                              {
-                                "type": "Text",
-                                "data": {
-                                  "id": "hero_subtitle",
-                                  "text": "{{param.tagline}}",
-                                  "variant": "lead",
-                                  "align": "center",
-                                  "color": "#475569",
-                                  "style": {
-                                    "maxWidth": "620px",
-                                    "margin": 0
-                                  }
-                                }
-                              },
-                              {
-                                "type": "Button",
-                                "data": {
-                                  "id": "hero_cta",
-                                  "label": "Nous contacter",
-                                  "variant": "primary",
-                                  "size": "lg",
-                                  "style": {
-                                    "marginTop": "8px",
-                                    "backgroundColor": "{{param.primary}}",
-                                    "color": "#ffffff"
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "Container",
-              "data": {
-                "id": "services_container",
-                "size": "lg",
-                "style": {
-                  "margin": "0 auto",
-                  "padding": "0 24px",
-                  "width": "100%"
-                },
-                "children": [
-                  {
-                    "type": "Section",
-                    "data": {
-                      "id": "services_section",
-                      "title": "Nos services",
-                      "subtitle": "Tout ce dont vous avez besoin pour démarrer rapidement.",
-                      "headerAlign": "center",
-                      "children": [
-                        {
-                          "type": "Grid",
-                          "data": {
-                            "id": "services_grid",
-                            "minChildWidth": 240,
-                            "gap": 16,
-                            "children": [
-                              {
-                                "type": "Card",
-                                "data": {
-                                  "id": "service_card_1",
-                                  "title": "Qualité garantie",
-                                  "subtitle": "Des produits et prestations soigneusement sélectionnés pour répondre à vos besoins."
-                                }
-                              },
-                              {
-                                "type": "Card",
-                                "data": {
-                                  "id": "service_card_2",
-                                  "title": "Accompagnement rapide",
-                                  "subtitle": "Une équipe disponible par email ou WhatsApp pour vous conseiller à chaque étape."
-                                }
-                              },
-                              {
-                                "type": "Card",
-                                "data": {
-                                  "id": "service_card_3",
-                                  "title": "Tarifs transparents",
-                                  "subtitle": "Des offres claires, sans frais cachés, adaptées aux particuliers comme aux professionnels."
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            },
-            {
-              "type": "Box",
-              "data": {
-                "id": "contact_section",
-                "style": {
-                  "backgroundColor": "#0f172a",
-                  "color": "#ffffff",
-                  "padding": "48px 24px",
-                  "marginTop": "auto",
-                  "width": "100%"
-                },
-                "children": [
-                  {
-                    "type": "Container",
-                    "data": {
-                      "id": "contact_container",
-                      "size": "md",
-                      "style": {
-                        "margin": "0 auto"
-                      },
-                      "children": [
-                        {
-                          "type": "Column",
-                          "data": {
-                            "id": "contact_inner",
-                            "align": "center",
-                            "gap": 8,
-                            "children": [
-                              {
-                                "type": "Heading",
-                                "data": {
-                                  "id": "contact_heading",
-                                  "level": 3,
-                                  "text": "Parlons de votre projet",
-                                  "align": "center",
-                                  "color": "#ffffff",
-                                  "style": { "margin": 0 }
-                                }
-                              },
-                              {
-                                "type": "Text",
-                                "data": {
-                                  "id": "contact_info",
-                                  "text": "Email : {{param.contact_email}} · WhatsApp : {{param.whatsapp}}",
-                                  "align": "center",
-                                  "color": "#cbd5e1",
-                                  "style": { "margin": 0 }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "id": "starter_vitrine_root",
+          "brandName": "{{param.brand_name}}",
+          "tagline": "{{param.tagline}}",
+          "primaryColor": "{{param.primary}}",
+          "ctaLabel": "Nous contacter",
+          "contactEmail": "{{param.contact_email}}",
+          "whatsapp": "{{param.whatsapp}}",
+          "servicesTitle": "Nos services",
+          "service1Title": "Qualité garantie",
+          "service1Desc": "Des prestations soigneusement sélectionnées pour répondre à vos besoins.",
+          "service2Title": "Accompagnement rapide",
+          "service2Desc": "Une équipe disponible par email ou WhatsApp à chaque étape.",
+          "service3Title": "Tarifs transparents",
+          "service3Desc": "Des offres claires, sans frais cachés, adaptées à vos objectifs."
         }
       }
     }
@@ -307,7 +166,6 @@
     }
   ],
   "collections": [],
-  "plugins": [],
   "assets": [],
   "goals": []
 }

@@ -62,14 +62,29 @@
         "name": "Cicaw Community",
         "github": "cheikhoudieng"
       }
+    },
+    {
+      "slug": "starter-ui",
+      "id": "community/starter-ui",
+      "name": "Starter UI (Vitrine)",
+      "description": "Sections vitrine prêtes à l'emploi (hero, grille de 3 services, bandeau contact) pour démarrer un site sans aucun composant natif.",
+      "version": "1.0.0",
+      "category": "ui",
+      "runtime": "native-esm",
+      "path": "plugins/starter-ui",
+      "entry": "plugins/starter-ui/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
     }
   ],
   "templates": [
     {
       "slug": "starter-vitrine",
       "name": "Vitrine Essentielle",
-      "description": "Modèle de site vitrine épuré prêt à installer (hero, services, contact et pied de page) avec paramètres personnalisables.",
-      "version": "1.2.0",
+      "description": "Modèle de site vitrine autonome avec plugin UI intégré (hero, 3 services, contact) — fonctionne sans aucun composant natif.",
+      "version": "1.3.0",
       "category": "business",
       "path": "templates/starter-vitrine",
       "manifest": "templates/starter-vitrine/template.json",
