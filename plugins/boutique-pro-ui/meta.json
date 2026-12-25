@@ -1,0 +1,21 @@
+{
+  "slug": "boutique-pro-ui",
+  "id": "community/boutique-pro-ui",
+  "name": "Boutique Pro UI (E-commerce)",
+  "description": "Suite e-commerce complète native-esm : barre d'annonce, catalogue filtrable, fiche produit rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.",
+  "version": "1.0.0",
+  "category": "commerce",
+  "runtime": "native-esm",
+  "visibility": "private",
+  "listed": false,
+  "entry": "plugin.js",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "capabilities": {
+    "state": { "read": [], "write": [] },
+    "actions": { "emit": ["navigate", "toast"] },
+    "network": { "allowedHosts": [] }
+  }
+}

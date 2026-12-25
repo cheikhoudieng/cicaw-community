@@ -79,6 +79,23 @@
         "name": "Cicaw Community",
         "github": "cheikhoudieng"
       }
+    },
+    {
+      "slug": "boutique-pro-ui",
+      "id": "community/boutique-pro-ui",
+      "name": "Boutique Pro UI (E-commerce)",
+      "description": "Suite e-commerce complète native-esm : barre d'annonce, catalogue filtrable, fiche produit rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.",
+      "version": "1.0.0",
+      "category": "commerce",
+      "runtime": "native-esm",
+      "visibility": "private",
+      "listed": false,
+      "path": "plugins/boutique-pro-ui",
+      "entry": "plugins/boutique-pro-ui/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
     }
   ],
   "templates": [
@@ -90,6 +107,19 @@
       "category": "business",
       "path": "templates/starter-vitrine",
       "manifest": "templates/starter-vitrine/template.json",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    },
+    {
+      "slug": "boutique-pro",
+      "name": "Boutique Pro (E-commerce Complet)",
+      "description": "Modèle e-commerce complet et hautement personnalisable (catalogue filtrable, fiche produit rapide, panier persistant, code promo, checkout & commande WhatsApp, avis, FAQ, newsletter, mode clair/sombre).",
+      "version": "1.0.0",
+      "category": "ecommerce",
+      "path": "templates/boutique-pro",
+      "manifest": "templates/boutique-pro/template.json",
       "author": {
         "name": "Cicaw Community",
         "github": "cheikhoudieng"

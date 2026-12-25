@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "template_id": "comm_boutique-pro",
+  "snapshot_version": 4,
+  "exported_at": "2026-12-25T13:20:00Z",
+  "slug": "boutique-pro",
+  "name": "Boutique Pro (E-commerce Complet)",
+  "description": "Modèle e-commerce complet et hautement personnalisable (catalogue filtrable, fiche produit rapide, panier persistant, code promo, checkout & commande WhatsApp, avis, FAQ, newsletter, mode clair/sombre).",
+  "version": "1.0.0",
+  "category": "ecommerce",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "included_sections": {
+    "pages": true,
+    "routes": true,
+    "theme_and_branding": true,
+    "collections_schema": false,
+    "collections_data": false,
+    "plugins_and_media": true,
+    "goals": false
+  },
+  "parameters": [
+    {
+      "key": "brand_name",
+      "label": "Nom de la boutique",
+      "type": "text",
+      "default_value": "Maison Teranga",
+      "required": true
+    },
+    {
+      "key": "tagline",
+      "label": "Accroche courte",
+      "type": "text",
+      "default_value": "Des essentiels de qualité livrés chez vous en 24h.",
+      "required": false
+    },
+    {
+      "key": "theme_mode",
+      "label": "Thème (light ou dark)",
+      "type": "text",
+      "default_value": "light",
+      "required": false
+    },
+    {
+      "key": "primary",
+      "label": "Couleur principale",
+      "type": "color",
+      "default_value": "#0f766e",
+      "theme_token": "primary"
+    },
+    {
+      "key": "accent",
+      "label": "Couleur d'accent",
+      "type": "color",
+      "default_value": "#f59e0b",
+      "theme_token": "accent"
+    },
+    {
+      "key": "currency",
+      "label": "Devise (ex. FCFA, EUR, USD)",
+      "type": "text",
+      "default_value": "FCFA",
+      "required": true
+    },
+    {
+      "key": "announcement_text",
+      "label": "Texte barre d'annonce",
+      "type": "text",
+      "default_value": "Livraison offerte dès 50 000 FCFA — Code BIENVENUE10 (-10%)",
+      "required": false
+    },
+    {
+      "key": "hero_title",
+      "label": "Titre principal (Hero)",
+      "type": "text",
+      "default_value": "L’élégance et la qualité, livrées à votre porte.",
+      "required": false
+    },
+    {
+      "key": "hero_subtitle",
+      "label": "Sous-titre (Hero)",
+      "type": "text",
+      "default_value": "Découvrez une sélection curatée de pièces durables, accessoires et indispensables du quotidien. Paiement sécurisé ou à la livraison.",
+      "required": false
+    },
+    {
+      "key": "promo_code",
+      "label": "Code promo actif",
+      "type": "text",
+      "default_value": "BIENVENUE10",
+      "required": false
+    },
+    {
+      "key": "promo_percent",
+      "label": "Remise code promo (%)",
+      "type": "number",
+      "default_value": 10,
+      "required": false
+    },
+    {
+      "key": "shipping_fee",
+      "label": "Frais de livraison standard",
+      "type": "number",
+      "default_value": 2000,
+      "required": false
+    },
+    {
+      "key": "free_shipping_threshold",
+      "label": "Seuil livraison gratuite",
+      "type": "number",
+      "default_value": 50000,
+      "required": false
+    },
+    {
+      "key": "contact_email",
+      "label": "Email de contact",
+      "type": "email",
+      "default_value": "contact@maboutique.com",
+      "required": true
+    },
+    {
+      "key": "whatsapp",
+      "label": "Numéro WhatsApp",
+      "type": "text",
+      "default_value": "+221770000000",
+      "required": true
+    },
+    {
+      "key": "city",
+      "label": "Ville / Pays",
+      "type": "text",
+      "default_value": "Dakar, Sénégal",
+      "required": false
+    }
+  ],
+  "theme_tokens": {
+    "primary": "#0f766e",
+    "primary_fg": "#ffffff",
+    "accent": "#f59e0b",
+    "bg": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "border": "#e2e8f0",
+    "radius": "14px"
+  },
+  "site_settings": {
+    "branding": {
+      "site_name": "{{param.brand_name}}",
+      "tagline": "{{param.tagline}}",
+      "theme_color": "{{param.primary}}"
+    },
+    "variables": {
+      "brand_name": "{{param.brand_name}}",
+      "currency": "{{param.currency}}",
+      "email": "{{param.contact_email}}",
+      "whatsapp": "{{param.whatsapp}}",
+      "city": "{{param.city}}"
+    }
+  },
+  "reserved_prefixes": [],
+  "plugins": [
+    {
+      "plugin_id": "community/boutique-pro-ui",
+      "url": "https://plugins.cicaw.com/community/plugins/boutique-pro-ui/1.0.0/plugin.js",
+      "name": "Boutique Pro UI (E-commerce)",
+      "description": "Suite e-commerce complète native-esm : barre d’annonce, catalogue filtrable, fiche produit rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/boutique-pro-ui",
+        "name": "Boutique Pro UI (E-commerce)",
+        "description": "Suite e-commerce complète native-esm : barre d’annonce, catalogue filtrable, fiche produit rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": { "read": [], "write": [] },
+          "actions": { "emit": ["navigate", "toast"] },
+          "network": { "allowedHosts": [] }
+        },
+        "components": {
+          "BoutiqueProStore": {
+            "runtime": "native-esm",
+            "label": "Boutique Pro (Complète)",
+            "description": "Boutique e-commerce complète hautement personnalisable (catalogue, recherche, filtres, fiche rapide, panier persistant, code promo, checkout WhatsApp, avis, FAQ, newsletter).",
+            "category": "Commerce",
+            "slots": ["extra"],
+            "styleParts": ["announcement", "header", "hero", "trust", "catalog", "promo", "reviews", "faq", "newsletter", "footer"],
+            "props": [
+              { "name": "view", "label": "Vue de page", "type": "string", "default": "home" },
+              { "name": "themeMode", "label": "Thème (light / dark)", "type": "string", "default": "light" },
+              { "name": "brandName", "label": "Nom de la boutique", "type": "string", "default": "Ma Boutique Pro" },
+              { "name": "tagline", "label": "Accroche courte", "type": "string", "default": "Des essentiels de qualité livrés chez vous en 24h." },
+              { "name": "primaryColor", "label": "Couleur principale", "type": "color", "default": "#0f766e" },
+              { "name": "accentColor", "label": "Couleur d’accent", "type": "color", "default": "#f59e0b" },
+              { "name": "currency", "label": "Devise", "type": "string", "default": "FCFA" },
+              { "name": "announcementText", "label": "Barre d’annonce", "type": "string", "default": "Livraison offerte dès 50 000 FCFA — Code BIENVENUE10 (-10%)" },
+              { "name": "announcementBadge", "label": "Badge d’annonce", "type": "string", "default": "PROMO" },
+              { "name": "heroEyebrow", "label": "Badge hero", "type": "string", "default": "Nouvelle Collection 2026" },
+              { "name": "heroTitle", "label": "Titre principal (Hero)", "type": "string", "default": "L’élégance et la qualité, livrées à votre porte." },
+              { "name": "heroSubtitle", "label": "Sous-titre (Hero)", "type": "string", "default": "Découvrez une sélection curatée de pièces durables, accessoires et indispensables du quotidien. Paiement sécurisé ou à la livraison." },
+              { "name": "heroImage", "label": "URL image hero (optionnel)", "type": "string", "default": "" },
+              { "name": "heroCtaLabel", "label": "Bouton principal Hero", "type": "string", "default": "Découvrir la boutique" },
+              { "name": "heroSecondaryLabel", "label": "Bouton secondaire Hero", "type": "string", "default": "Voir les offres" },
+              { "name": "catalogTitle", "label": "Titre catalogue", "type": "string", "default": "Nos produits populaires" },
+              { "name": "catalogSubtitle", "label": "Sous-titre catalogue", "type": "string", "default": "Filtrez par catégorie, recherchez et ajoutez au panier en un clic." },
+              { "name": "promoKicker", "label": "Surtitre bannière promo", "type": "string", "default": "Offre de bienvenue" },
+              { "name": "promoTitle", "label": "Titre bannière promo", "type": "string", "default": "-10% sur votre première commande" },
+              { "name": "promoDesc", "label": "Description bannière promo", "type": "string", "default": "Utilisez le code promo dans votre panier pour profiter d’une remise immédiate sur tout le catalogue." },
+              { "name": "promoCode", "label": "Code promo actif", "type": "string", "default": "BIENVENUE10" },
+              { "name": "promoPercent", "label": "Pourcentage remise code promo", "type": "number", "default": 10 },
+              { "name": "shippingFee", "label": "Frais de livraison standard", "type": "number", "default": 2000 },
+              { "name": "freeShippingThreshold", "label": "Seuil livraison gratuite", "type": "number", "default": 50000 },
+              { "name": "contactEmail", "label": "Email de contact", "type": "string", "default": "contact@maboutique.com" },
+              { "name": "whatsapp", "label": "Numéro WhatsApp", "type": "string", "default": "+221770000000" },
+              { "name": "city", "label": "Ville / Adresse", "type": "string", "default": "Dakar, Sénégal" },
+              { "name": "showAnnouncement", "label": "Afficher barre d’annonce", "type": "boolean", "default": true },
+              { "name": "showTrust", "label": "Afficher bloc réassurance", "type": "boolean", "default": true },
+              { "name": "showPromoBanner", "label": "Afficher bannière promo", "type": "boolean", "default": true },
+              { "name": "showReviews", "label": "Afficher avis clients", "type": "boolean", "default": true },
+              { "name": "showFaq", "label": "Afficher FAQ", "type": "boolean", "default": true },
+              { "name": "showNewsletter", "label": "Afficher newsletter", "type": "boolean", "default": true },
+              { "name": "showWhatsappFloat", "label": "Afficher bouton WhatsApp flottant", "type": "boolean", "default": true },
+              { "name": "productsJson", "label": "Produits (JSON array)", "type": "string", "default": "" },
+              { "name": "reviewsJson", "label": "Avis clients (JSON array)", "type": "string", "default": "" },
+              { "name": "faqsJson", "label": "FAQ (JSON array)", "type": "string", "default": "" }
+            ],
+            "events": ["onAddToCart", "onCheckout", "onNewsletterSubmit"]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": { "read": [], "write": [] },
+        "actions": { "emit": ["navigate", "toast"] },
+        "network": { "allowedHosts": [] }
+      },
+      "settings": {}
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "name": "Accueil Boutique",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-pro-ui#BoutiqueProStore",
+        "data": {
+          "id": "boutique_pro_home_root",
+          "view": "home",
+          "themeMode": "{{param.theme_mode}}",
+          "brandName": "{{param.brand_name}}",
+          "tagline": "{{param.tagline}}",
+          "primaryColor": "{{param.primary}}",
+          "accentColor": "{{param.accent}}",
+          "currency": "{{param.currency}}",
+          "announcementText": "{{param.announcement_text}}",
+          "announcementBadge": "PROMO",
+          "heroEyebrow": "Nouvelle Collection 2026",
+          "heroTitle": "{{param.hero_title}}",
+          "heroSubtitle": "{{param.hero_subtitle}}",
+          "heroCtaLabel": "Découvrir la boutique",
+          "heroSecondaryLabel": "Voir les offres",
+          "catalogTitle": "Nos produits populaires",
+          "catalogSubtitle": "Filtrez par catégorie, recherchez et ajoutez au panier en un clic.",
+          "promoKicker": "Offre de bienvenue",
+          "promoTitle": "-{{param.promo_percent}}% sur votre première commande",
+          "promoDesc": "Utilisez votre code promo dans le panier pour profiter d’une remise immédiate sur tout le catalogue.",
+          "promoCode": "{{param.promo_code}}",
+          "promoPercent": "{{param.promo_percent}}",
+          "shippingFee": "{{param.shipping_fee}}",
+          "freeShippingThreshold": "{{param.free_shipping_threshold}}",
+          "contactEmail": "{{param.contact_email}}",
+          "whatsapp": "{{param.whatsapp}}",
+          "city": "{{param.city}}",
+          "showAnnouncement": true,
+          "showTrust": true,
+          "showPromoBanner": true,
+          "showReviews": true,
+          "showFaq": true,
+          "showNewsletter": true,
+          "showWhatsappFloat": true
+        }
+      }
+    },
+    {
+      "slug": "catalogue",
+      "name": "Catalogue",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-pro-ui#BoutiqueProStore",
+        "data": {
+          "id": "boutique_pro_catalog_root",
+          "view": "catalogue",
+          "themeMode": "{{param.theme_mode}}",
+          "brandName": "{{param.brand_name}}",
+          "tagline": "{{param.tagline}}",
+          "primaryColor": "{{param.primary}}",
+          "accentColor": "{{param.accent}}",
+          "currency": "{{param.currency}}",
+          "announcementText": "{{param.announcement_text}}",
+          "announcementBadge": "CATALOGUE",
+          "catalogTitle": "Tout notre catalogue",
+          "catalogSubtitle": "Parcourez l’ensemble de nos articles disponibles en stock.",
+          "promoCode": "{{param.promo_code}}",
+          "promoPercent": "{{param.promo_percent}}",
+          "shippingFee": "{{param.shipping_fee}}",
+          "freeShippingThreshold": "{{param.free_shipping_threshold}}",
+          "contactEmail": "{{param.contact_email}}",
+          "whatsapp": "{{param.whatsapp}}",
+          "city": "{{param.city}}",
+          "showAnnouncement": true,
+          "showTrust": true,
+          "showPromoBanner": true,
+          "showReviews": false,
+          "showFaq": false,
+          "showNewsletter": false,
+          "showWhatsappFloat": true
+        }
+      }
+    },
+    {
+      "slug": "faq",
+      "name": "Aide & FAQ",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-pro-ui#BoutiqueProStore",
+        "data": {
+          "id": "boutique_pro_faq_root",
+          "view": "faq",
+          "themeMode": "{{param.theme_mode}}",
+          "brandName": "{{param.brand_name}}",
+          "tagline": "{{param.tagline}}",
+          "primaryColor": "{{param.primary}}",
+          "accentColor": "{{param.accent}}",
+          "currency": "{{param.currency}}",
+          "announcementText": "{{param.announcement_text}}",
+          "announcementBadge": "AIDE",
+          "promoCode": "{{param.promo_code}}",
+          "promoPercent": "{{param.promo_percent}}",
+          "shippingFee": "{{param.shipping_fee}}",
+          "freeShippingThreshold": "{{param.free_shipping_threshold}}",
+          "contactEmail": "{{param.contact_email}}",
+          "whatsapp": "{{param.whatsapp}}",
+          "city": "{{param.city}}",
+          "showAnnouncement": false,
+          "showTrust": false,
+          "showPromoBanner": false,
+          "showReviews": false,
+          "showFaq": true,
+          "showNewsletter": false,
+          "showWhatsappFloat": true
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "/",
+      "project_slug": "home",
+      "branch_name": "main",
+      "priority": 100,
+      "query_match": {},
+      "seo_meta": {
+        "title": "{{param.brand_name}} — Boutique en ligne",
+        "description": "{{param.tagline}}"
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/catalogue",
+      "project_slug": "catalogue",
+      "branch_name": "main",
+      "priority": 90,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Catalogue — {{param.brand_name}}",
+        "description": "Parcourez tous les produits disponibles chez {{param.brand_name}}."
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/faq",
+      "project_slug": "faq",
+      "branch_name": "main",
+      "priority": 80,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Aide & FAQ — {{param.brand_name}}",
+        "description": "Livraison, paiements, retours et support client chez {{param.brand_name}}."
+      },
+      "enabled": true
+    }
+  ],
+  "collections": [],
+  "assets": [],
+  "goals": []
+}
