@@ -29,6 +29,14 @@ Les fichiers publiés sur `https://plugins.cicaw.com/community/plugins/<slug>/<v
 - La CI refuse automatiquement d'écraser une version déjà publiée dont le `sha256` diffère.
 - Pour toute modification, incrémentez `version` dans **les 3 fichiers** : `registry.json`, `meta.json` et `plugin.js`.
 
+### Plugins privés (non listés) dédiés à un template
+Si un plugin sert uniquement à un template (et ne doit pas apparaître dans la *Bibliothèque* publique du Marketplace), ajoutez dans `meta.json` **et** `registry.json` :
+```json
+"visibility": "private",
+"listed": false
+```
+Le fichier `plugin.js` reste publié sur `https://plugins.cicaw.com/community/plugins/<slug>/<version>/plugin.js` pour que le template puisse l'installer automatiquement, mais il est exclu du `registry.json` public.
+
 ## 2. Ajouter un template (`templates/<slug>/`)
 
 1. Créez un dossier `templates/<slug>/` en `kebab-case`.

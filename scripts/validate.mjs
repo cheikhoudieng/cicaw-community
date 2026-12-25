@@ -38,6 +38,12 @@ for (const entry of registry.plugins) {
   assert.equal(meta.slug, entry.slug, `meta.slug mismatch pour ${entry.slug}`);
   assert.equal(meta.id, entry.id, `meta.id mismatch pour ${entry.slug}`);
   assert.equal(meta.version, entry.version, `meta.version mismatch pour ${entry.slug}`);
+  if (entry.visibility !== undefined) {
+    assert.ok(['public', 'private'].includes(entry.visibility), `visibility invalide pour ${entry.slug}`);
+  }
+  if (meta.visibility !== undefined) {
+    assert.equal(meta.visibility, entry.visibility ?? 'public', `meta.visibility mismatch pour ${entry.slug}`);
+  }
 
   const entryFull = resolve(ROOT, entry.entry);
   assert.ok(existsSync(entryFull), `Point d'entrée manquant : ${entry.entry}`);

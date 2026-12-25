@@ -6,6 +6,8 @@
   "version": "1.0.0",
   "category": "ui",
   "runtime": "native-esm",
+  "visibility": "private",
+  "listed": false,
   "entry": "plugin.js",
   "author": {
     "name": "Cicaw Community",

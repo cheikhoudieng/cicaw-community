@@ -71,6 +71,8 @@
       "version": "1.0.0",
       "category": "ui",
       "runtime": "native-esm",
+      "visibility": "private",
+      "listed": false,
       "path": "plugins/starter-ui",
       "entry": "plugins/starter-ui/plugin.js",
       "author": {

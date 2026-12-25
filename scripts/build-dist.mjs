@@ -16,25 +16,30 @@ if (existsSync(DIST)) {
 mkdirSync(DIST, { recursive: true });
 
 const registry = JSON.parse(readFileSync(resolve(ROOT, 'registry.json'), 'utf8'));
+const builtPlugins = (registry.plugins || []).map((p) => {
+  const versionedRel = `plugins/${p.slug}/${p.version}/plugin.js`;
+  const latestRel = `plugins/${p.slug}/plugin.js`;
+  const srcFile = resolve(ROOT, p.entry);
+  const sha256 = sha256File(srcFile);
+  for (const rel of [versionedRel, latestRel]) {
+    const dst = resolve(DIST, rel);
+    mkdirSync(dirname(dst), { recursive: true });
+    cpSync(srcFile, dst);
+  }
+  return {
+    ...p,
+    entry: versionedRel,
+    sha256,
+    ...(PUBLIC_BASE ? { url: `${PUBLIC_BASE}/${versionedRel}` } : {}),
+  };
+});
+
+// Keep private/unlisted template plugins published in R2, but hide them from the public Marketplace registry.json
+const publicPlugins = builtPlugins.filter((p) => p.visibility !== 'private' && p.listed !== false);
+
 const builtRegistry = {
   ...registry,
-  plugins: (registry.plugins || []).map((p) => {
-    const versionedRel = `plugins/${p.slug}/${p.version}/plugin.js`;
-    const latestRel = `plugins/${p.slug}/plugin.js`;
-    const srcFile = resolve(ROOT, p.entry);
-    const sha256 = sha256File(srcFile);
-    for (const rel of [versionedRel, latestRel]) {
-      const dst = resolve(DIST, rel);
-      mkdirSync(dirname(dst), { recursive: true });
-      cpSync(srcFile, dst);
-    }
-    return {
-      ...p,
-      entry: versionedRel,
-      sha256,
-      ...(PUBLIC_BASE ? { url: `${PUBLIC_BASE}/${versionedRel}` } : {}),
-    };
-  }),
+  plugins: publicPlugins,
   templates: (registry.templates || []).map((t) => {
     const versionedRel = `templates/${t.slug}/${t.version}/template.json`;
     const latestRel = `templates/${t.slug}/template.json`;
