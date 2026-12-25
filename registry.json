@@ -17,6 +17,51 @@
         "name": "Cicaw Community",
         "github": "cheikhoudieng"
       }
+    },
+    {
+      "slug": "whatsapp-float-button",
+      "id": "community/whatsapp-float-button",
+      "name": "Bouton WhatsApp Flottant",
+      "description": "Bouton flottant WhatsApp avec message pré-rempli, position configurable, badge en ligne et étiquette optionnelle.",
+      "version": "1.0.0",
+      "category": "commerce",
+      "runtime": "native-esm",
+      "path": "plugins/whatsapp-float-button",
+      "entry": "plugins/whatsapp-float-button/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    },
+    {
+      "slug": "announcement-bar",
+      "id": "community/announcement-bar",
+      "name": "Barre d’Annonce",
+      "description": "Bandeau supérieur d’annonce fermable (mémorisation localStorage), badge promo, lien CTA et thème personnalisable.",
+      "version": "1.0.0",
+      "category": "ui",
+      "runtime": "native-esm",
+      "path": "plugins/announcement-bar",
+      "entry": "plugins/announcement-bar/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    },
+    {
+      "slug": "faq-accordion",
+      "id": "community/faq-accordion",
+      "name": "FAQ Accordéon",
+      "description": "Bloc de questions fréquentes accessible (aria-expanded), mode ouverture unique ou multiple, compatible thème clair/sombre.",
+      "version": "1.0.0",
+      "category": "ui",
+      "runtime": "native-esm",
+      "path": "plugins/faq-accordion",
+      "entry": "plugins/faq-accordion/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
     }
   ],
   "templates": [

@@ -1,0 +1,19 @@
+{
+  "slug": "whatsapp-float-button",
+  "id": "community/whatsapp-float-button",
+  "name": "Bouton WhatsApp Flottant",
+  "description": "Bouton flottant WhatsApp avec message pré-rempli, position configurable, badge en ligne et étiquette optionnelle.",
+  "version": "1.0.0",
+  "category": "commerce",
+  "runtime": "native-esm",
+  "entry": "plugin.js",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "capabilities": {
+    "state": { "read": [], "write": [] },
+    "actions": { "emit": ["toast"] },
+    "network": { "allowedHosts": [] }
+  }
+}

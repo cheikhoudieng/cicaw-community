@@ -1,0 +1,19 @@
+{
+  "slug": "announcement-bar",
+  "id": "community/announcement-bar",
+  "name": "Barre d’Annonce",
+  "description": "Bandeau supérieur d’annonce fermable (mémorisation localStorage), badge promo, lien CTA et thème personnalisable.",
+  "version": "1.0.0",
+  "category": "ui",
+  "runtime": "native-esm",
+  "entry": "plugin.js",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "capabilities": {
+    "state": { "read": [], "write": [] },
+    "actions": { "emit": ["navigate"] },
+    "network": { "allowedHosts": [] }
+  }
+}
