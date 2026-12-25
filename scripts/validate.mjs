@@ -67,6 +67,9 @@ for (const entry of registry.templates) {
   assert.equal(tpl.version, entry.version, `template.version mismatch pour ${entry.slug}`);
   assert.equal(tpl.schema_version, 1, `template.schema_version doit être 1 dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.pages) && tpl.pages.length > 0, `pages doit contenir au moins 1 page dans ${entry.slug}`);
+  for (const page of tpl.pages) {
+    assert.match(String(page?.tree?.type || ''), /^[A-Z][A-Za-z0-9]*$/, `page.tree.type doit être un composant Cicaw en PascalCase (ex. Column, Container) dans ${entry.slug}`);
+  }
   assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);
   console.log(`PASS template ${entry.slug}@${entry.version}`);
