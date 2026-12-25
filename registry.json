@@ -116,7 +116,7 @@
       "slug": "boutique-pro",
       "name": "Boutique Pro (E-commerce Complet)",
       "description": "Modèle e-commerce éditorial complet : Collections (produits, avis, FAQ, commandes, newsletter), objectifs de conversion, catalogue filtrable, panier persistant, code promo, WhatsApp et mode clair/sombre.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "category": "ecommerce",
       "cover": "templates/boutique-pro/cover.jpg",
       "path": "templates/boutique-pro",

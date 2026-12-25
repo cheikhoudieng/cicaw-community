@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "template_id": "comm_boutique-pro",
-  "snapshot_version": 6,
-  "exported_at": "2026-12-25T18:07:00Z",
+  "snapshot_version": 7,
+  "exported_at": "2026-12-25T18:18:00Z",
   "slug": "boutique-pro",
   "name": "Boutique Pro (E-commerce Complet)",
   "description": "Modèle e-commerce éditorial complet : Collections (produits, avis, FAQ, commandes, newsletter), objectifs de conversion, catalogue filtrable, panier persistant, code promo, WhatsApp et mode clair/sombre.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "category": "ecommerce",
-  "preview_image_url": "https://plugins.cicaw.com/community/templates/boutique-pro/1.2.1/cover.jpg",
+  "preview_image_url": "https://plugins.cicaw.com/community/templates/boutique-pro/1.2.2/cover.jpg",
   "author": {
     "name": "Cicaw Community",
     "github": "cheikhoudieng"
@@ -411,7 +411,7 @@
         ]
       },
       "read_access": "public",
-      "write_access": "workspace",
+      "write_access": "admin",
       "max_items": 500,
       "public_guard": { "require_origin": true, "require_moderation": true },
       "sample_items": [
@@ -553,7 +553,7 @@
         ]
       },
       "read_access": "public",
-      "write_access": "workspace",
+      "write_access": "admin",
       "max_items": 100,
       "public_guard": { "require_origin": true, "require_moderation": true },
       "sample_items": [
@@ -603,7 +603,7 @@
         ]
       },
       "read_access": "public",
-      "write_access": "workspace",
+      "write_access": "admin",
       "max_items": 50,
       "public_guard": { "require_origin": true, "require_moderation": true },
       "sample_items": [
@@ -662,7 +662,7 @@
           { "key": "items_summary", "label": "Articles", "type": "text", "required": true }
         ]
       },
-      "read_access": "workspace",
+      "read_access": "private",
       "write_access": "public_append",
       "max_items": 5000,
       "public_guard": { "require_origin": true, "require_moderation": true },
@@ -677,7 +677,7 @@
           { "key": "email", "label": "Email", "type": "email", "required": true }
         ]
       },
-      "read_access": "workspace",
+      "read_access": "private",
       "write_access": "public_append",
       "max_items": 10000,
       "public_guard": { "require_origin": true, "require_moderation": true },

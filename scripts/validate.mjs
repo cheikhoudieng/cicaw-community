@@ -73,13 +73,65 @@ for (const entry of registry.templates) {
   assert.equal(tpl.version, entry.version, `template.version mismatch pour ${entry.slug}`);
   assert.equal(tpl.schema_version, 1, `template.schema_version doit être 1 dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.pages) && tpl.pages.length > 0, `pages doit contenir au moins 1 page dans ${entry.slug}`);
+  const enabledPluginIds = new Set(
+    (Array.isArray(tpl.plugins) ? tpl.plugins : [])
+      .filter((pl) => pl && typeof pl === 'object' && pl.enabled !== false && typeof pl.plugin_id === 'string')
+      .map((pl) => pl.plugin_id)
+  );
+  const referencedPlugins = new Set();
+  function collectExtPlugins(node) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      for (const item of node) collectExtPlugins(item);
+      return;
+    }
+    if (typeof node.type === 'string' && node.type.startsWith('ext:')) {
+      const m = /^ext:([a-z0-9_.-]+\/[a-z0-9_.-]+)#[A-Za-z0-9]+$/.exec(node.type);
+      if (m) referencedPlugins.add(m[1]);
+    }
+    if (node.data) collectExtPlugins(node.data);
+    if (node.children) collectExtPlugins(node.children);
+  }
   for (const page of tpl.pages) {
     assert.match(
       String(page?.tree?.type || ''),
       /^(?:[A-Z][A-Za-z0-9]*|ext:[a-z0-9_.-]+\/[a-z0-9_.-]+#[A-Z][A-Za-z0-9]*)$/,
       `page.tree.type doit être un composant PascalCase ou ext:<plugin_id>#<Comp> dans ${entry.slug}`
     );
+    collectExtPlugins(page.tree);
   }
+  for (const pid of referencedPlugins) {
+    assert.ok(
+      enabledPluginIds.has(pid),
+      `Plugin '${pid}' référencé dans pages[].tree mais absent ou désactivé dans plugins[] de ${entry.slug}`
+    );
+  }
+
+  if (tpl.collections !== undefined) {
+    assert.ok(Array.isArray(tpl.collections), `collections doit être un tableau dans ${entry.slug}`);
+    const validReadAccess = new Set(['public', 'authenticated', 'private']);
+    const validWriteAccess = new Set(['admin', 'public_append']);
+    for (const col of tpl.collections) {
+      assert.match(String(col?.slug || ''), SLUG_RE, `Slug collection invalide dans ${entry.slug}: ${col?.slug}`);
+      if (col.read_access !== undefined) {
+        assert.ok(
+          validReadAccess.has(col.read_access),
+          `read_access invalide ('${col.read_access}') pour collection '${col.slug}' dans ${entry.slug} (attendu: public|authenticated|private)`
+        );
+      }
+      if (col.write_access !== undefined) {
+        assert.ok(
+          validWriteAccess.has(col.write_access),
+          `write_access invalide ('${col.write_access}') pour collection '${col.slug}' dans ${entry.slug} (attendu: admin|public_append)`
+        );
+      }
+      assert.ok(
+        Array.isArray(col?.schema?.fields),
+        `schema.fields doit être un tableau pour collection '${col.slug}' dans ${entry.slug}`
+      );
+    }
+  }
+
   assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);
   if (entry.cover !== undefined) {

@@ -88,7 +88,7 @@ Supported field types (18):
       ]
     },
     "read_access": "public",
-    "write_access": "workspace",
+    "write_access": "admin",
     "max_items": 500,
     "public_guard": { "require_origin": true, "require_moderation": true },
     "sample_items": [
@@ -111,7 +111,8 @@ Supported field types (18):
 ```
 
 Notes:
-- For public contact/lead forms, set `"read_access": "workspace"`, `"write_access": "public_append"`, and keep `"public_guard": { "require_origin": true, "require_moderation": true }`.
+- Allowed values: `read_access` = `'public' | 'authenticated' | 'private'` (never `'workspace'`); `write_access` = `'admin' | 'public_append'` (never `'workspace'`).
+- For public contact/lead/order forms, set `"read_access": "private"`, `"write_access": "public_append"`, and keep `"public_guard": { "require_origin": true, "require_moderation": true }`.
 - Plugins read these collections at runtime with `ctx.collections.list('products')` / `ctx.collections.get('products', slug)` / `ctx.collections.append('leads', data)` (never hardcode a `site_key`). See `cicaw-plugin-author`.
 - Relation fields store raw `slug` or `id` values (`string` or `string[]`) with no automatic joins.
 
