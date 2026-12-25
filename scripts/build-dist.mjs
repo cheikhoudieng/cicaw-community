@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = resolve(ROOT, 'dist');
-const PUBLIC_BASE = String(process.env.COMMUNITY_CDN_BASE || '').trim().replace(/\/+$/, '');
+const PUBLIC_BASE = String(process.env.COMMUNITY_CDN_BASE || 'https://plugins.cicaw.com/community').trim().replace(/\/+$/, '');
 
 if (existsSync(DIST)) {
   rmSync(DIST, { recursive: true, force: true });
