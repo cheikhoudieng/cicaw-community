@@ -1,0 +1,1889 @@
+{
+  "schema_version": 1,
+  "template_id": "comm_boutique-senegal",
+  "snapshot_version": 1,
+  "exported_at": "2026-12-25T18:25:00.000Z",
+  "slug": "boutique-senegal",
+  "name": "Boutique Moderne — E-commerce & WhatsApp",
+  "description": "Template e-commerce multi-pages complet en français : catalogue filtrable, fiches produits dynamiques, panier synchronisé, commande Wave/Orange Money/WhatsApp, avis clients, FAQ et formulaire de contact.",
+  "version": "1.0.0",
+  "category": "commerce",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "included_sections": {
+    "pages": true,
+    "routes": true,
+    "theme_and_branding": true,
+    "collections_schema": true,
+    "collections_data": true,
+    "plugins_and_media": true,
+    "goals": true
+  },
+  "parameters": [
+    {
+      "key": "brand_name",
+      "label": "Nom de la boutique",
+      "type": "string",
+      "default": "Keur Artisan",
+      "required": true
+    },
+    {
+      "key": "tagline",
+      "label": "Slogan / description courte",
+      "type": "string",
+      "default": "Mode, maroquinerie & créations contemporaines livrées partout au Sénégal.",
+      "required": true
+    },
+    {
+      "key": "primary",
+      "label": "Couleur principale",
+      "type": "color",
+      "default": "#0f766e",
+      "required": true
+    },
+    {
+      "key": "whatsapp",
+      "label": "Numéro WhatsApp (avec indicatif)",
+      "type": "string",
+      "default": "221770000000",
+      "required": true
+    },
+    {
+      "key": "contact_email",
+      "label": "Email de contact",
+      "type": "email",
+      "default": "contact@example.com",
+      "required": true
+    },
+    {
+      "key": "store_address",
+      "label": "Adresse de la boutique",
+      "type": "string",
+      "default": "Almadies, Route des Mamelles, Dakar",
+      "required": false
+    },
+    {
+      "key": "currency_label",
+      "label": "Libellé devise",
+      "type": "string",
+      "default": "FCFA",
+      "required": false
+    }
+  ],
+  "theme_tokens": {
+    "primary": "{{param.primary}}",
+    "primary_fg": "#ffffff",
+    "bg": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "radius": "12px"
+  },
+  "site_settings": {
+    "branding": {
+      "site_name": "{{param.brand_name}}",
+      "tagline": "{{param.tagline}}",
+      "theme_color": "{{param.primary}}"
+    },
+    "variables": {
+      "whatsapp": "{{param.whatsapp}}",
+      "contact_email": "{{param.contact_email}}",
+      "store_address": "{{param.store_address}}",
+      "currency_label": "{{param.currency_label}}"
+    }
+  },
+  "plugins": [
+    {
+      "plugin_id": "community/boutique-senegal-ui",
+      "url": "https://plugins.cicaw.com/community/plugins/boutique-senegal-ui/1.0.0/plugin.js",
+      "name": "Boutique Moderne UI",
+      "description": "Suite complète de composants e-commerce responsive (catalogue, fiche produit, panier & commande WhatsApp).",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/boutique-senegal-ui",
+        "name": "Boutique Moderne UI",
+        "description": "Suite complète de composants e-commerce responsive (catalogue, fiche produit, panier & commande WhatsApp).",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": {
+            "read": [],
+            "write": []
+          },
+          "actions": {
+            "emit": [
+              "navigate",
+              "toast",
+              "track_goal"
+            ]
+          },
+          "network": {
+            "allowedHosts": []
+          }
+        },
+        "components": {
+          "PageShell": {
+            "runtime": "native-esm",
+            "label": "Conteneur de page",
+            "description": "Conteneur racine pleine largeur avec slot content pour empiler les sections de la boutique.",
+            "category": "UI",
+            "slots": [
+              "content"
+            ],
+            "props": [
+              {
+                "name": "maxWidth",
+                "label": "Largeur max",
+                "type": "string",
+                "default": "100%"
+              }
+            ]
+          },
+          "ShopHeader": {
+            "runtime": "native-esm",
+            "label": "En-tête Boutique",
+            "description": "Barre de navigation responsive avec logo, liens multi-pages et bouton panier synchronisé.",
+            "category": "Commerce",
+            "styleParts": [
+              "brand",
+              "cartButton"
+            ],
+            "props": [
+              {
+                "name": "brandName",
+                "label": "Nom de la boutique",
+                "type": "string",
+                "default": "Keur Artisan"
+              },
+              {
+                "name": "cartLabel",
+                "label": "Libellé panier",
+                "type": "string",
+                "default": "Panier"
+              }
+            ],
+            "events": [
+              "navigate",
+              "toast"
+            ]
+          },
+          "HeroBanner": {
+            "runtime": "native-esm",
+            "label": "Hero Boutique",
+            "description": "Bannière principale avec titre impactant, boutons d’action, visuel produit et indicateurs de confiance.",
+            "category": "Marketing",
+            "slots": [
+              "extra"
+            ],
+            "styleParts": [
+              "title",
+              "cta"
+            ],
+            "props": [
+              {
+                "name": "eyebrow",
+                "label": "Badge supérieur",
+                "type": "string",
+                "default": "Nouvelle collection • Dakar"
+              },
+              {
+                "name": "title",
+                "label": "Titre principal",
+                "type": "string",
+                "default": "Des créations pensées pour durer."
+              },
+              {
+                "name": "subtitle",
+                "label": "Sous-titre",
+                "type": "string",
+                "default": "Mode, maroquinerie et objets maison sélectionnés avec soin. Livraison rapide à Dakar et dans tout le Sénégal."
+              },
+              {
+                "name": "primaryLabel",
+                "label": "CTA principal",
+                "type": "string",
+                "default": "Découvrir le catalogue"
+              },
+              {
+                "name": "primaryHref",
+                "label": "Lien CTA principal",
+                "type": "string",
+                "default": "/catalogue"
+              },
+              {
+                "name": "secondaryLabel",
+                "label": "CTA secondaire",
+                "type": "string",
+                "default": "Voir les best-sellers"
+              },
+              {
+                "name": "secondaryHref",
+                "label": "Lien CTA secondaire",
+                "type": "string",
+                "default": "#featured"
+              },
+              {
+                "name": "imageUrl",
+                "label": "Image Hero (HTTPS)",
+                "type": "string",
+                "default": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=80"
+              },
+              {
+                "name": "cardTitle",
+                "label": "Titre carte image",
+                "type": "string",
+                "default": "Livraison express 24h"
+              },
+              {
+                "name": "cardSub",
+                "label": "Sous-titre carte image",
+                "type": "string",
+                "default": "Wave • Orange Money • Paiement à la livraison"
+              }
+            ],
+            "events": [
+              "navigate"
+            ]
+          },
+          "TrustFeatures": {
+            "runtime": "native-esm",
+            "label": "Points de Réassurance",
+            "description": "Bandeau de 4 avantages clés (livraison, paiement mobile, qualité, support WhatsApp).",
+            "category": "Marketing",
+            "props": []
+          },
+          "CategoryStrip": {
+            "runtime": "native-esm",
+            "label": "Grille Catégories",
+            "description": "Cartes visuelles permettant de filtrer le catalogue par catégorie.",
+            "category": "Commerce",
+            "props": [
+              {
+                "name": "title",
+                "label": "Titre section",
+                "type": "string",
+                "default": "Explorez par univers"
+              }
+            ],
+            "events": [
+              "navigate"
+            ]
+          },
+          "ProductGrid": {
+            "runtime": "native-esm",
+            "label": "Catalogue Produits",
+            "description": "Grille dynamique connectée à la collection products avec recherche, filtres par catégorie, tri et ajout au panier.",
+            "category": "Commerce",
+            "props": [
+              {
+                "name": "title",
+                "label": "Titre",
+                "type": "string",
+                "default": "Nos coups de cœur"
+              },
+              {
+                "name": "subtitle",
+                "label": "Sous-titre",
+                "type": "string",
+                "default": "Pièces en stock, prêtes à être expédiées."
+              },
+              {
+                "name": "featuredOnly",
+                "label": "Afficher seulement les produits mis en avant",
+                "type": "boolean",
+                "default": false
+              },
+              {
+                "name": "showFilters",
+                "label": "Afficher recherche & filtres",
+                "type": "boolean",
+                "default": true
+              },
+              {
+                "name": "currencyLabel",
+                "label": "Devise",
+                "type": "string",
+                "default": "FCFA"
+              },
+              {
+                "name": "sectionId",
+                "label": "Ancre HTML (id)",
+                "type": "string",
+                "default": "featured"
+              }
+            ],
+            "events": [
+              "navigate",
+              "toast",
+              "track_goal"
+            ]
+          },
+          "ProductDetail": {
+            "runtime": "native-esm",
+            "label": "Fiche Produit",
+            "description": "Page détaillée du produit (:slug) avec choix de variante, quantité, ajout au panier et commande WhatsApp.",
+            "category": "Commerce",
+            "props": [
+              {
+                "name": "whatsapp",
+                "label": "Numéro WhatsApp",
+                "type": "string",
+                "default": "221770000000"
+              },
+              {
+                "name": "currencyLabel",
+                "label": "Devise",
+                "type": "string",
+                "default": "FCFA"
+              }
+            ],
+            "events": [
+              "navigate",
+              "toast",
+              "track_goal"
+            ]
+          },
+          "CartDrawer": {
+            "runtime": "native-esm",
+            "label": "Tiroir Panier & Commande",
+            "description": "Panier latéral synchronisé avec calcul du sous-total, enregistrement dans la collection orders et commande WhatsApp.",
+            "category": "Commerce",
+            "props": [
+              {
+                "name": "whatsapp",
+                "label": "Numéro WhatsApp",
+                "type": "string",
+                "default": "221770000000"
+              },
+              {
+                "name": "currencyLabel",
+                "label": "Devise",
+                "type": "string",
+                "default": "FCFA"
+              },
+              {
+                "name": "inlineMode",
+                "label": "Afficher en page complète (/panier)",
+                "type": "boolean",
+                "default": false
+              }
+            ],
+            "events": [
+              "navigate",
+              "toast",
+              "track_goal"
+            ]
+          },
+          "PromoBanner": {
+            "runtime": "native-esm",
+            "label": "Bannière Promotionnelle",
+            "description": "Section mise en avant split (texte + image) idéale pour une offre spéciale ou un manifeste de marque.",
+            "category": "Marketing",
+            "props": [
+              {
+                "name": "badge",
+                "label": "Badge",
+                "type": "string",
+                "default": "Édition limitée"
+              },
+              {
+                "name": "title",
+                "label": "Titre",
+                "type": "string",
+                "default": "Livraison offerte à Dakar dès 35 000 FCFA"
+              },
+              {
+                "name": "text",
+                "label": "Texte",
+                "type": "string",
+                "default": "Composez votre sélection de pièces artisanales et profitez de la livraison express gratuite."
+              },
+              {
+                "name": "ctaLabel",
+                "label": "Texte bouton",
+                "type": "string",
+                "default": "Profiter de l’offre"
+              },
+              {
+                "name": "ctaHref",
+                "label": "Lien bouton",
+                "type": "string",
+                "default": "/catalogue"
+              },
+              {
+                "name": "imageUrl",
+                "label": "Image (HTTPS)",
+                "type": "string",
+                "default": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+              }
+            ],
+            "events": [
+              "navigate"
+            ]
+          },
+          "TestimonialsSection": {
+            "runtime": "native-esm",
+            "label": "Avis Clients",
+            "description": "Grille de témoignages clients lue dynamiquement depuis la collection testimonials.",
+            "category": "Content",
+            "props": [
+              {
+                "name": "title",
+                "label": "Titre",
+                "type": "string",
+                "default": "Ce que disent nos clients"
+              }
+            ]
+          },
+          "ContactSection": {
+            "runtime": "native-esm",
+            "label": "Contact & Formulaire Lead",
+            "description": "Coordonnées boutique + formulaire de contact enregistré dans la collection leads.",
+            "category": "Forms",
+            "props": [
+              {
+                "name": "title",
+                "label": "Titre",
+                "type": "string",
+                "default": "Parlons de votre commande"
+              },
+              {
+                "name": "subtitle",
+                "label": "Sous-titre",
+                "type": "string",
+                "default": "Une question sur une taille, une livraison ou un achat en gros ? Écrivez-nous."
+              },
+              {
+                "name": "email",
+                "label": "Email de contact",
+                "type": "string",
+                "default": "contact@example.com"
+              },
+              {
+                "name": "whatsapp",
+                "label": "WhatsApp",
+                "type": "string",
+                "default": "221770000000"
+              },
+              {
+                "name": "address",
+                "label": "Adresse",
+                "type": "string",
+                "default": "Almadies, Route des Mamelles, Dakar"
+              }
+            ],
+            "events": [
+              "toast",
+              "track_goal"
+            ]
+          },
+          "ShopFooter": {
+            "runtime": "native-esm",
+            "label": "Pied de page Boutique",
+            "description": "Footer multi-colonnes avec liens de navigation, moyens de paiement locaux et copyright.",
+            "category": "Commerce",
+            "props": [
+              {
+                "name": "brandName",
+                "label": "Nom de la marque",
+                "type": "string",
+                "default": "Keur Artisan"
+              },
+              {
+                "name": "tagline",
+                "label": "Description courte",
+                "type": "string",
+                "default": "Mode, maroquinerie & créations contemporaines livrées partout au Sénégal."
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "string",
+                "default": "contact@example.com"
+              },
+              {
+                "name": "whatsapp",
+                "label": "WhatsApp",
+                "type": "string",
+                "default": "221770000000"
+              }
+            ],
+            "events": [
+              "navigate"
+            ]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": {
+          "read": [],
+          "write": []
+        },
+        "actions": {
+          "emit": [
+            "navigate",
+            "toast",
+            "track_goal"
+          ]
+        },
+        "network": {
+          "allowedHosts": []
+        }
+      },
+      "settings": {}
+    },
+    {
+      "plugin_id": "community/announcement-bar",
+      "url": "https://plugins.cicaw.com/community/plugins/announcement-bar/1.0.0/plugin.js",
+      "name": "Barre d’Annonce",
+      "description": "Bandeau d’information ou promotion fermable, idéal en haut de page.",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/announcement-bar",
+        "name": "Barre d’Annonce",
+        "description": "Bandeau d’information ou promotion fermable, idéal en haut de page.",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": {
+            "read": [],
+            "write": []
+          },
+          "actions": {
+            "emit": [
+              "navigate"
+            ]
+          },
+          "network": {
+            "allowedHosts": []
+          }
+        },
+        "components": {
+          "AnnouncementBar": {
+            "runtime": "native-esm",
+            "label": "Barre d’Annonce",
+            "description": "Bandeau promo fermable avec mémorisation du choix visiteur.",
+            "category": "Marketing",
+            "styleParts": [
+              "badge",
+              "text",
+              "cta"
+            ],
+            "props": [
+              {
+                "name": "idKey",
+                "label": "ID mémorisation",
+                "type": "string",
+                "default": "promo-v1"
+              },
+              {
+                "name": "badge",
+                "label": "Badge",
+                "type": "string",
+                "default": "Nouveau"
+              },
+              {
+                "name": "text",
+                "label": "Message",
+                "type": "string",
+                "default": "Livraison express en 24h à Dakar et environs."
+              },
+              {
+                "name": "ctaLabel",
+                "label": "Texte du lien",
+                "type": "string",
+                "default": "En profiter"
+              },
+              {
+                "name": "ctaHref",
+                "label": "Lien",
+                "type": "string",
+                "default": "/catalogue"
+              },
+              {
+                "name": "dismissible",
+                "label": "Fermable",
+                "type": "boolean",
+                "default": true
+              },
+              {
+                "name": "backgroundColor",
+                "label": "Couleur de fond",
+                "type": "string",
+                "default": ""
+              },
+              {
+                "name": "textColor",
+                "label": "Couleur du texte",
+                "type": "string",
+                "default": ""
+              }
+            ],
+            "events": [
+              "onCtaClick",
+              "onDismiss"
+            ]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": {
+          "read": [],
+          "write": []
+        },
+        "actions": {
+          "emit": [
+            "navigate"
+          ]
+        },
+        "network": {
+          "allowedHosts": []
+        }
+      },
+      "settings": {}
+    },
+    {
+      "plugin_id": "community/whatsapp-float-button",
+      "url": "https://plugins.cicaw.com/community/plugins/whatsapp-float-button/1.0.0/plugin.js",
+      "name": "Bouton WhatsApp Flottant",
+      "description": "Bouton d’action rapide flottant pour démarrer une discussion WhatsApp avec message pré-rempli.",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/whatsapp-float-button",
+        "name": "Bouton WhatsApp Flottant",
+        "description": "Bouton d’action rapide flottant pour démarrer une discussion WhatsApp avec message pré-rempli.",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": {
+            "read": [],
+            "write": []
+          },
+          "actions": {
+            "emit": [
+              "toast"
+            ]
+          },
+          "network": {
+            "allowedHosts": []
+          }
+        },
+        "components": {
+          "WhatsAppFloatButton": {
+            "runtime": "native-esm",
+            "label": "Bouton WhatsApp",
+            "description": "Bouton flottant WhatsApp avec numéro, message pré-rempli et position personnalisables.",
+            "category": "Commerce",
+            "styleParts": [
+              "label",
+              "icon"
+            ],
+            "props": [
+              {
+                "name": "phone",
+                "label": "Numéro WhatsApp",
+                "type": "string",
+                "default": "+221770000000"
+              },
+              {
+                "name": "message",
+                "label": "Message pré-rempli",
+                "type": "string",
+                "default": "Bonjour, je souhaite obtenir plus d’informations."
+              },
+              {
+                "name": "label",
+                "label": "Texte du bouton",
+                "type": "string",
+                "default": "WhatsApp"
+              },
+              {
+                "name": "position",
+                "label": "Position",
+                "type": "enum",
+                "options": [
+                  "right",
+                  "left"
+                ],
+                "default": "right"
+              },
+              {
+                "name": "showOnlineDot",
+                "label": "Point en ligne",
+                "type": "boolean",
+                "default": true
+              }
+            ],
+            "events": [
+              "onOpenWhatsApp"
+            ]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": {
+          "read": [],
+          "write": []
+        },
+        "actions": {
+          "emit": [
+            "toast"
+          ]
+        },
+        "network": {
+          "allowedHosts": []
+        }
+      },
+      "settings": {}
+    },
+    {
+      "plugin_id": "community/faq-accordion",
+      "url": "https://plugins.cicaw.com/community/plugins/faq-accordion/1.0.0/plugin.js",
+      "name": "FAQ Accordéon",
+      "description": "Section Questions fréquentes accessible et personnalisable avec ouverture fluide.",
+      "version": "1.0.0",
+      "source": "marketplace",
+      "enabled": true,
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "community/faq-accordion",
+        "name": "FAQ Accordéon",
+        "description": "Section Questions fréquentes accessible et personnalisable avec ouverture fluide.",
+        "version": "1.0.0",
+        "capabilities": {
+          "state": {
+            "read": [],
+            "write": []
+          },
+          "actions": {
+            "emit": []
+          },
+          "network": {
+            "allowedHosts": []
+          }
+        },
+        "components": {
+          "FaqAccordion": {
+            "runtime": "native-esm",
+            "label": "FAQ Accordéon",
+            "description": "Liste de questions/réponses dépliables avec support clavier et ARIA.",
+            "category": "Contenu",
+            "styleParts": [
+              "heading",
+              "question",
+              "answer"
+            ],
+            "props": [
+              {
+                "name": "heading",
+                "label": "Titre de section",
+                "type": "string",
+                "default": "Questions fréquentes"
+              },
+              {
+                "name": "singleOpen",
+                "label": "Une seule ouverte à la fois",
+                "type": "boolean",
+                "default": true
+              },
+              {
+                "name": "openFirst",
+                "label": "Ouvrir la 1re question",
+                "type": "boolean",
+                "default": true
+              },
+              {
+                "name": "items",
+                "label": "Questions (tableau JSON [{q, a}])",
+                "type": "json",
+                "default": [
+                  {
+                    "q": "Quels sont vos délais de livraison ?",
+                    "a": "Nous livrons sous 24 heures à Dakar et sous 48 à 72 heures dans les autres régions."
+                  },
+                  {
+                    "q": "Quels moyens de paiement acceptez-vous ?",
+                    "a": "Vous pouvez régler par Wave, Orange Money, carte bancaire ou à la livraison."
+                  },
+                  {
+                    "q": "Puis-je échanger ou retourner un article ?",
+                    "a": "Oui, vous disposez de 7 jours après réception pour demander un échange simple et rapide."
+                  }
+                ]
+              }
+            ],
+            "events": [
+              "onToggle"
+            ]
+          }
+        }
+      },
+      "approved_capabilities": {
+        "state": {
+          "read": [],
+          "write": []
+        },
+        "actions": {
+          "emit": []
+        },
+        "network": {
+          "allowedHosts": []
+        }
+      },
+      "settings": {}
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "name": "Accueil",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/announcement-bar#AnnouncementBar",
+            "data": {
+              "idKey": "boutique-senegal-promo",
+              "badge": "Livraison",
+              "text": "Livraison offerte à Dakar dès 35 000 {{param.currency_label}}",
+              "ctaLabel": "Voir le catalogue",
+              "ctaHref": "/catalogue",
+              "dismissible": true,
+              "backgroundColor": "{{param.primary}}",
+              "textColor": "#ffffff"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#HeroBanner",
+            "data": {
+              "eyebrow": "Collection inaugurale • {{param.brand_name}}",
+              "title": "Des créations pensées pour durer.",
+              "subtitle": "{{param.tagline}}",
+              "primaryLabel": "Découvrir le catalogue",
+              "primaryHref": "/catalogue",
+              "secondaryLabel": "Voir les best-sellers",
+              "secondaryHref": "#featured",
+              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=80",
+              "cardTitle": "Livraison express 24h",
+              "cardSub": "Wave • Orange Money • Paiement à la livraison"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#TrustFeatures",
+            "data": {}
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CategoryStrip",
+            "data": {
+              "title": "Explorez par univers"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ProductGrid",
+            "data": {
+              "title": "Nos coups de cœur",
+              "subtitle": "Pièces disponibles en stock, prêtes à être expédiées dès aujourd’hui.",
+              "featuredOnly": true,
+              "showFilters": false,
+              "currencyLabel": "{{param.currency_label}}",
+              "sectionId": "featured"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#PromoBanner",
+            "data": {
+              "badge": "Savoir-faire local",
+              "title": "Livraison offerte à Dakar dès 35 000 {{param.currency_label}}",
+              "text": "Composez votre sélection de maroquinerie, mode et objets déco et recevez votre colis sous 24h.",
+              "ctaLabel": "Profiter de l’offre",
+              "ctaHref": "/catalogue",
+              "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#TestimonialsSection",
+            "data": {
+              "title": "Ils nous font confiance"
+            }
+          },
+          {
+            "type": "ext:community/faq-accordion#FaqAccordion",
+            "data": {
+              "heading": "Questions fréquentes",
+              "singleOpen": true,
+              "openFirst": true,
+              "items": [
+                {
+                  "question": "Quels sont vos délais et zones de livraison ?",
+                  "answer": "Nous livrons en 24h partout à Dakar (plateau, Almadies, Mermoz, Yoff, Parcelles) et sous 48 à 72h dans les autres régions du Sénégal (Thiès, Saly, Saint-Louis, Mbour, Touba)."
+                },
+                {
+                  "question": "Quels modes de paiement acceptez-vous ?",
+                  "answer": "Vous pouvez régler par Wave, Orange Money ou en espèces à la livraison après vérification de votre commande."
+                },
+                {
+                  "question": "Puis-je échanger une taille ou retourner un article ?",
+                  "answer": "Oui, vous disposez de 7 jours après réception pour demander un échange gratuit si le produit est neuf et dans son emballage d’origine."
+                },
+                {
+                  "question": "Comment commander rapidement via WhatsApp ?",
+                  "answer": "Ajoutez vos articles au panier puis cliquez sur « Commander sur WhatsApp » : le récapitulatif complet est pré-rempli automatiquement."
+                }
+              ]
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": false
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "catalogue",
+      "name": "Catalogue",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ProductGrid",
+            "data": {
+              "title": "Tout le catalogue",
+              "subtitle": "Filtrez par catégorie, recherchez une pièce ou triez par prix.",
+              "featuredOnly": false,
+              "showFilters": true,
+              "currencyLabel": "{{param.currency_label}}",
+              "sectionId": "catalogue"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": false
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "product-detail",
+      "name": "Fiche produit",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ProductDetail",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ProductGrid",
+            "data": {
+              "title": "Vous aimerez aussi",
+              "subtitle": "D’autres créations issues de notre collection.",
+              "featuredOnly": true,
+              "showFilters": false,
+              "currencyLabel": "{{param.currency_label}}",
+              "sectionId": "related"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": false
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cart",
+      "name": "Panier & Commande",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": true
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "about",
+      "name": "À propos",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#PromoBanner",
+            "data": {
+              "badge": "Notre histoire",
+              "title": "L’exigence du fait-main au quotidien.",
+              "text": "Chez {{param.brand_name}}, chaque pièce est fabriquée en petite série avec des matières nobles et un suivi qualité rigoureux. Notre mission : sublimer l’artisanat contemporain et offrir une expérience d’achat simple et transparente.",
+              "ctaLabel": "Explorer la boutique",
+              "ctaHref": "/catalogue",
+              "imageUrl": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#TrustFeatures",
+            "data": {}
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#TestimonialsSection",
+            "data": {
+              "title": "Avis vérifiés de nos clients"
+            }
+          },
+          {
+            "type": "ext:community/faq-accordion#FaqAccordion",
+            "data": {
+              "heading": "Questions fréquentes",
+              "singleOpen": true,
+              "openFirst": true,
+              "items": [
+                {
+                  "question": "Quels sont vos délais et zones de livraison ?",
+                  "answer": "Nous livrons en 24h partout à Dakar (plateau, Almadies, Mermoz, Yoff, Parcelles) et sous 48 à 72h dans les autres régions du Sénégal (Thiès, Saly, Saint-Louis, Mbour, Touba)."
+                },
+                {
+                  "question": "Quels modes de paiement acceptez-vous ?",
+                  "answer": "Vous pouvez régler par Wave, Orange Money ou en espèces à la livraison après vérification de votre commande."
+                },
+                {
+                  "question": "Puis-je échanger une taille ou retourner un article ?",
+                  "answer": "Oui, vous disposez de 7 jours après réception pour demander un échange gratuit si le produit est neuf et dans son emballage d’origine."
+                },
+                {
+                  "question": "Comment commander rapidement via WhatsApp ?",
+                  "answer": "Ajoutez vos articles au panier puis cliquez sur « Commander sur WhatsApp » : le récapitulatif complet est pré-rempli automatiquement."
+                }
+              ]
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": false
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "status": "published",
+      "tree": {
+        "type": "ext:community/boutique-senegal-ui#PageShell",
+        "data": {},
+        "children": [
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopHeader",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "cartLabel": "Panier"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ContactSection",
+            "data": {
+              "title": "Parlons de votre commande",
+              "subtitle": "Une question sur une taille, une livraison ou une commande pro ? Notre équipe vous répond rapidement.",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}",
+              "address": "{{param.store_address}}"
+            }
+          },
+          {
+            "type": "ext:community/faq-accordion#FaqAccordion",
+            "data": {
+              "heading": "Questions fréquentes",
+              "singleOpen": true,
+              "openFirst": true,
+              "items": [
+                {
+                  "question": "Quels sont vos délais et zones de livraison ?",
+                  "answer": "Nous livrons en 24h partout à Dakar (plateau, Almadies, Mermoz, Yoff, Parcelles) et sous 48 à 72h dans les autres régions du Sénégal (Thiès, Saly, Saint-Louis, Mbour, Touba)."
+                },
+                {
+                  "question": "Quels modes de paiement acceptez-vous ?",
+                  "answer": "Vous pouvez régler par Wave, Orange Money ou en espèces à la livraison après vérification de votre commande."
+                },
+                {
+                  "question": "Puis-je échanger une taille ou retourner un article ?",
+                  "answer": "Oui, vous disposez de 7 jours après réception pour demander un échange gratuit si le produit est neuf et dans son emballage d’origine."
+                },
+                {
+                  "question": "Comment commander rapidement via WhatsApp ?",
+                  "answer": "Ajoutez vos articles au panier puis cliquez sur « Commander sur WhatsApp » : le récapitulatif complet est pré-rempli automatiquement."
+                }
+              ]
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#ShopFooter",
+            "data": {
+              "brandName": "{{param.brand_name}}",
+              "tagline": "{{param.tagline}}",
+              "email": "{{param.contact_email}}",
+              "whatsapp": "{{param.whatsapp}}"
+            }
+          },
+          {
+            "type": "ext:community/boutique-senegal-ui#CartDrawer",
+            "data": {
+              "whatsapp": "{{param.whatsapp}}",
+              "currencyLabel": "{{param.currency_label}}",
+              "inlineMode": false
+            }
+          },
+          {
+            "type": "ext:community/whatsapp-float-button#WhatsAppFloatButton",
+            "data": {
+              "phone": "{{param.whatsapp}}",
+              "message": "Bonjour {{param.brand_name}}, j’aimerais un renseignement sur vos produits.",
+              "label": "WhatsApp",
+              "position": "right",
+              "showOnlineDot": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "/",
+      "project_slug": "home",
+      "branch_name": "main",
+      "priority": 100,
+      "query_match": {},
+      "seo_meta": {
+        "title": "{{param.brand_name}} — Boutique en ligne",
+        "description": "{{param.tagline}}"
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/catalogue",
+      "project_slug": "catalogue",
+      "branch_name": "main",
+      "priority": 95,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Catalogue — {{param.brand_name}}",
+        "description": "Découvrez tous nos produits disponibles."
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/produit/:slug",
+      "project_slug": "product-detail",
+      "branch_name": "main",
+      "priority": 90,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Produit — {{param.brand_name}}",
+        "description": "Détails, variantes et commande rapide."
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/panier",
+      "project_slug": "cart",
+      "branch_name": "main",
+      "priority": 85,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Panier — {{param.brand_name}}",
+        "description": "Finalisez votre commande en quelques clics."
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/a-propos",
+      "project_slug": "about",
+      "branch_name": "main",
+      "priority": 80,
+      "query_match": {},
+      "seo_meta": {
+        "title": "À propos — {{param.brand_name}}",
+        "description": "Notre histoire et nos engagements qualité."
+      },
+      "enabled": true
+    },
+    {
+      "pattern": "/contact",
+      "project_slug": "contact",
+      "branch_name": "main",
+      "priority": 75,
+      "query_match": {},
+      "seo_meta": {
+        "title": "Contact — {{param.brand_name}}",
+        "description": "Contactez notre équipe par formulaire ou WhatsApp."
+      },
+      "enabled": true
+    }
+  ],
+  "collections": [
+    {
+      "slug": "products",
+      "name": "Produits",
+      "description": "Catalogue principal de la boutique en ligne.",
+      "schema": {
+        "fields": [
+          {
+            "key": "title",
+            "label": "Nom du produit",
+            "type": "string",
+            "required": true
+          },
+          {
+            "key": "price",
+            "label": "Prix",
+            "type": "currency",
+            "required": true
+          },
+          {
+            "key": "compare_at_price",
+            "label": "Ancien prix (barré)",
+            "type": "currency"
+          },
+          {
+            "key": "category",
+            "label": "Catégorie",
+            "type": "select",
+            "options": [
+              {
+                "label": "Maroquinerie",
+                "value": "maroquinerie"
+              },
+              {
+                "label": "Mode",
+                "value": "mode"
+              },
+              {
+                "label": "Accessoires",
+                "value": "accessoires"
+              },
+              {
+                "label": "Maison",
+                "value": "maison"
+              }
+            ]
+          },
+          {
+            "key": "badge",
+            "label": "Badge (Nouveau, -15%...)",
+            "type": "string"
+          },
+          {
+            "key": "image",
+            "label": "Image (HTTPS)",
+            "type": "url"
+          },
+          {
+            "key": "summary",
+            "label": "Résumé court",
+            "type": "text"
+          },
+          {
+            "key": "description",
+            "label": "Description complète",
+            "type": "text"
+          },
+          {
+            "key": "variants",
+            "label": "Variantes (tailles / couleurs)",
+            "type": "array"
+          },
+          {
+            "key": "in_stock",
+            "label": "En stock",
+            "type": "boolean"
+          },
+          {
+            "key": "featured",
+            "label": "Mis en avant sur l’accueil",
+            "type": "boolean"
+          }
+        ]
+      },
+      "read_access": "public",
+      "write_access": "admin",
+      "max_items": 500,
+      "public_guard": {
+        "require_origin": true,
+        "require_moderation": true
+      },
+      "sample_items": [
+        {
+          "slug": "sac-cuir-ngor",
+          "status": "published",
+          "sort_order": 0,
+          "data": {
+            "title": "Sac cabas en cuir Ngor",
+            "price": 38000,
+            "compare_at_price": 45000,
+            "category": "maroquinerie",
+            "badge": "Best-seller",
+            "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+            "summary": "Cuir pleine fleur tanné artisanalement avec doublure en coton tissé et poche zippée.",
+            "description": "Façonné à la main dans notre atelier dakarois, le sac cabas Ngor allie robustesse et élégance quotidienne. Bandoulière réglable et finitions en laiton brossé.",
+            "variants": [
+              "Noir ébène",
+              "Cognac",
+              "Sable"
+            ],
+            "in_stock": true,
+            "featured": true
+          }
+        },
+        {
+          "slug": "chemise-lin-goree",
+          "status": "published",
+          "sort_order": 1,
+          "data": {
+            "title": "Chemise en lin Gorée",
+            "price": 24000,
+            "compare_at_price": 0,
+            "category": "mode",
+            "badge": "Nouveau",
+            "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80",
+            "summary": "Coupe fluide en lin naturel respirant, idéale pour le climat côtier.",
+            "description": "Tissée dans un lin léger de haute qualité, la chemise Gorée offre un tombé impeccable et une sensation de fraîcheur tout au long de la journée. Col mao discret et boutons en nacre.",
+            "variants": [
+              "S",
+              "M",
+              "L",
+              "XL"
+            ],
+            "in_stock": true,
+            "featured": true
+          }
+        },
+        {
+          "slug": "sandales-cuir-saly",
+          "status": "published",
+          "sort_order": 2,
+          "data": {
+            "title": "Sandales cuir Saly",
+            "price": 18500,
+            "compare_at_price": 22000,
+            "category": "accessoires",
+            "badge": "-16%",
+            "image": "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=80",
+            "summary": "Sandales minimalistes à semelle ergonomique en cuir souple cousu main.",
+            "description": "Conçues pour le confort durable, les sandales Saly associent brides croisées ajustables et semelle rembourrée. Disponibles du 38 au 42.",
+            "variants": [
+              "38",
+              "39",
+              "40",
+              "41",
+              "42"
+            ],
+            "in_stock": true,
+            "featured": true
+          }
+        },
+        {
+          "slug": "panier-tresse-sine",
+          "status": "published",
+          "sort_order": 3,
+          "data": {
+            "title": "Panier tressé Sine",
+            "price": 14500,
+            "compare_at_price": 0,
+            "category": "maison",
+            "badge": "Artisanal",
+            "image": "https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=80",
+            "summary": "Panier décoratif tressé en fibres naturelles teintées à la main.",
+            "description": "Réalisé par une coopérative de tisserandes, ce panier apporte une touche chaleureuse et authentique à votre intérieur.",
+            "variants": [
+              "Naturel",
+              "Noir & Ivoire"
+            ],
+            "in_stock": true,
+            "featured": true
+          }
+        },
+        {
+          "slug": "besace-cuir-ndar",
+          "status": "published",
+          "sort_order": 4,
+          "data": {
+            "title": "Besace bandoulière Ndar",
+            "price": 32000,
+            "compare_at_price": 0,
+            "category": "maroquinerie",
+            "badge": "",
+            "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
+            "summary": "Format compact idéal pour transporter essentiels, téléphone et carnet.",
+            "description": "Fermeture aimantée sécurisée, cuir souple patiné avec le temps et poche arrière rapide.",
+            "variants": [
+              "Cognac",
+              "Noir"
+            ],
+            "in_stock": true,
+            "featured": false
+          }
+        },
+        {
+          "slug": "robe-coton-casamance",
+          "status": "published",
+          "sort_order": 5,
+          "data": {
+            "title": "Robe fluide Casamance",
+            "price": 29500,
+            "compare_at_price": 34000,
+            "category": "mode",
+            "badge": "Promo",
+            "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=900&q=80",
+            "summary": "Coton léger tissé, coupe évasée lumineuse et ceinture amovible.",
+            "description": "Une pièce polyvalente pensée pour passer facilement d’une journée en ville à un dîner en bord de mer.",
+            "variants": [
+              "S",
+              "M",
+              "L"
+            ],
+            "in_stock": true,
+            "featured": false
+          }
+        },
+        {
+          "slug": "lunettes-soleil-cap-vert",
+          "status": "published",
+          "sort_order": 6,
+          "data": {
+            "title": "Lunettes solaires Cap-Vert",
+            "price": 16000,
+            "compare_at_price": 0,
+            "category": "accessoires",
+            "badge": "UV400",
+            "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=80",
+            "summary": "Monture acétate légère avec verres polarisés protection UV400.",
+            "description": "Livrées avec un étui rigide en lin et chiffon microfibre.",
+            "variants": [
+              "Écaille",
+              "Noir mat"
+            ],
+            "in_stock": true,
+            "featured": false
+          }
+        },
+        {
+          "slug": "coussin-tisse-thies",
+          "status": "published",
+          "sort_order": 7,
+          "data": {
+            "title": "Housse de coussin Thiès",
+            "price": 12000,
+            "compare_at_price": 0,
+            "category": "maison",
+            "badge": "",
+            "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=900&q=80",
+            "summary": "Motifs géométriques tissés à la main en coton épais (45×45 cm).",
+            "description": "Zip invisible dissimulé au dos pour un entretien facile. Lavable à 30°C.",
+            "variants": [
+              "Terracotta",
+              "Écru & Indigo"
+            ],
+            "in_stock": true,
+            "featured": false
+          }
+        }
+      ]
+    },
+    {
+      "slug": "testimonials",
+      "name": "Avis clients",
+      "description": "Témoignages affichés sur la page d’accueil et la page À propos.",
+      "schema": {
+        "fields": [
+          {
+            "key": "author",
+            "label": "Nom du client",
+            "type": "string",
+            "required": true
+          },
+          {
+            "key": "city",
+            "label": "Ville / quartier",
+            "type": "string"
+          },
+          {
+            "key": "rating",
+            "label": "Note (1 à 5)",
+            "type": "number",
+            "required": true
+          },
+          {
+            "key": "quote",
+            "label": "Avis",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      "read_access": "public",
+      "write_access": "admin",
+      "max_items": 100,
+      "public_guard": {
+        "require_origin": true,
+        "require_moderation": true
+      },
+      "sample_items": [
+        {
+          "slug": "aminata-dakar",
+          "status": "published",
+          "sort_order": 0,
+          "data": {
+            "author": "Aminata Diop",
+            "city": "Dakar — Mermoz",
+            "rating": 5,
+            "quote": "Commande passée par WhatsApp le matin, livrée dans l’après-midi. Le sac en cuir est encore plus beau en vrai !"
+          }
+        },
+        {
+          "slug": "moussa-saly",
+          "status": "published",
+          "sort_order": 1,
+          "data": {
+            "author": "Moussa Ndiaye",
+            "city": "Saly Portudal",
+            "rating": 5,
+            "quote": "Très belle coupe pour la chemise en lin. Paiement Wave ultra simple et suivi client irréprochable."
+          }
+        },
+        {
+          "slug": "fatou-saint-louis",
+          "status": "published",
+          "sort_order": 2,
+          "data": {
+            "author": "Fatou Sow",
+            "city": "Saint-Louis",
+            "rating": 5,
+            "quote": "Emballage soigné, délais respectés même hors de Dakar. Je recommande les yeux fermés."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "orders",
+      "name": "Commandes",
+      "description": "Commandes enregistrées depuis le panier ou la page /panier.",
+      "schema": {
+        "fields": [
+          {
+            "key": "customer_name",
+            "label": "Nom client",
+            "type": "string",
+            "required": true
+          },
+          {
+            "key": "customer_phone",
+            "label": "Téléphone",
+            "type": "string",
+            "required": true
+          },
+          {
+            "key": "delivery_address",
+            "label": "Adresse de livraison",
+            "type": "text"
+          },
+          {
+            "key": "payment_method",
+            "label": "Mode de paiement",
+            "type": "string"
+          },
+          {
+            "key": "total",
+            "label": "Montant total",
+            "type": "currency"
+          },
+          {
+            "key": "currency",
+            "label": "Devise",
+            "type": "string"
+          },
+          {
+            "key": "items_summary",
+            "label": "Articles commandés",
+            "type": "text"
+          }
+        ]
+      },
+      "read_access": "private",
+      "write_access": "public_append",
+      "max_items": 5000,
+      "public_guard": {
+        "require_origin": true,
+        "require_moderation": true
+      },
+      "sample_items": []
+    },
+    {
+      "slug": "leads",
+      "name": "Messages & Leads",
+      "description": "Demandes envoyées depuis le formulaire de contact.",
+      "schema": {
+        "fields": [
+          {
+            "key": "name",
+            "label": "Nom",
+            "type": "string",
+            "required": true
+          },
+          {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": true
+          },
+          {
+            "key": "message",
+            "label": "Message",
+            "type": "text",
+            "required": true
+          }
+        ]
+      },
+      "read_access": "private",
+      "write_access": "public_append",
+      "max_items": 5000,
+      "public_guard": {
+        "require_origin": true,
+        "require_moderation": true
+      },
+      "sample_items": []
+    }
+  ],
+  "assets": [],
+  "goals": [
+    {
+      "key": "add_to_cart",
+      "name": "Ajout au panier",
+      "description": "Visiteur ayant ajouté un produit au panier.",
+      "goal_type": "event",
+      "match_config": {
+        "event_name": "add_to_cart"
+      },
+      "dedupe_mode": "per_session",
+      "ingest_mode": "client",
+      "default_value": 0,
+      "currency": "XOF",
+      "color": "#0f766e",
+      "enabled": true
+    },
+    {
+      "key": "whatsapp_click",
+      "name": "Clic WhatsApp",
+      "description": "Visiteur ayant cliqué sur un bouton de commande ou support WhatsApp.",
+      "goal_type": "event",
+      "match_config": {
+        "event_name": "whatsapp_click"
+      },
+      "dedupe_mode": "per_session",
+      "ingest_mode": "client",
+      "default_value": 0,
+      "currency": "XOF",
+      "color": "#16a34a",
+      "enabled": true
+    },
+    {
+      "key": "order_submit",
+      "name": "Commande validée",
+      "description": "Commande enregistrée depuis le tiroir panier ou la page /panier.",
+      "goal_type": "event",
+      "match_config": {
+        "event_name": "order_submit"
+      },
+      "dedupe_mode": "none",
+      "ingest_mode": "client",
+      "default_value": 0,
+      "currency": "XOF",
+      "color": "#2563eb",
+      "enabled": true
+    },
+    {
+      "key": "lead_submit",
+      "name": "Message contact",
+      "description": "Demande soumise via le formulaire de contact.",
+      "goal_type": "form_submit",
+      "match_config": {
+        "event_name": "lead_submit"
+      },
+      "dedupe_mode": "per_session",
+      "ingest_mode": "client",
+      "default_value": 0,
+      "currency": "XOF",
+      "color": "#7c3aed",
+      "enabled": true
+    }
+  ]
+}

@@ -62,7 +62,38 @@
         "name": "Cicaw Community",
         "github": "cheikhoudieng"
       }
+    },
+    {
+      "slug": "boutique-senegal-ui",
+      "id": "community/boutique-senegal-ui",
+      "name": "Boutique Moderne UI",
+      "description": "Suite complète de composants e-commerce responsive (header, hero, catégories, catalogue filtrable, fiche produit, panier & commande WhatsApp, témoignages, contact, footer).",
+      "version": "1.0.0",
+      "category": "commerce",
+      "runtime": "native-esm",
+      "visibility": "private",
+      "listed": false,
+      "path": "plugins/boutique-senegal-ui",
+      "entry": "plugins/boutique-senegal-ui/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
     }
   ],
-  "templates": []
+  "templates": [
+    {
+      "slug": "boutique-senegal",
+      "name": "Boutique Moderne — E-commerce & WhatsApp",
+      "description": "Template e-commerce multi-pages complet en français : catalogue filtrable, fiches produits dynamiques, panier synchronisé, commande Wave/Orange Money/WhatsApp, avis clients, FAQ et formulaire de contact.",
+      "version": "1.0.0",
+      "category": "commerce",
+      "manifest": "templates/boutique-senegal/template.json",
+      "cover": "templates/boutique-senegal/cover.jpg",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    }
+  ]
 }

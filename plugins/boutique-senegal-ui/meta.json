@@ -1,0 +1,21 @@
+{
+  "slug": "boutique-senegal-ui",
+  "id": "community/boutique-senegal-ui",
+  "name": "Boutique Moderne UI",
+  "description": "Suite complète de composants e-commerce responsive (header, hero, catégories, catalogue filtrable, fiche produit, panier & commande WhatsApp, témoignages, contact, footer).",
+  "version": "1.0.0",
+  "category": "commerce",
+  "runtime": "native-esm",
+  "visibility": "private",
+  "listed": false,
+  "entry": "plugin.js",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "capabilities": {
+    "state": { "read": [], "write": [] },
+    "actions": { "emit": ["navigate", "toast", "track_goal"] },
+    "network": { "allowedHosts": [] }
+  }
+}
