@@ -65,6 +65,8 @@ for (const entry of registry.templates) {
   const tpl = readJson(entry.manifest);
   assert.equal(tpl.slug, entry.slug, `template.slug mismatch pour ${entry.slug}`);
   assert.equal(tpl.version, entry.version, `template.version mismatch pour ${entry.slug}`);
+  assert.equal(tpl.schema_version, 1, `template.schema_version doit être 1 dans ${entry.slug}`);
+  assert.ok(Array.isArray(tpl.pages) && tpl.pages.length > 0, `pages doit contenir au moins 1 page dans ${entry.slug}`);
   assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
   assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);
   console.log(`PASS template ${entry.slug}@${entry.version}`);

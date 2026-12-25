@@ -1,8 +1,12 @@
 {
+  "schema_version": 1,
+  "template_id": "comm_starter-vitrine",
+  "snapshot_version": 2,
+  "exported_at": "2026-12-25T12:40:00Z",
   "slug": "starter-vitrine",
   "name": "Vitrine Essentielle",
-  "description": "Modèle de site vitrine épuré prêt à personnaliser (accueil, services, contact et variables globales).",
-  "version": "1.0.0",
+  "description": "Modèle de site vitrine épuré prêt à installer (hero, services, contact et pied de page) avec paramètres personnalisables.",
+  "version": "1.1.0",
   "category": "business",
   "author": {
     "name": "Cicaw Community",
@@ -19,19 +23,18 @@
   },
   "parameters": [
     {
-      "key": "site_name",
+      "key": "brand_name",
       "label": "Nom de votre activité",
       "type": "text",
       "default_value": "Ma Boutique",
-      "required": true,
-      "site_field": "site_name"
+      "required": true
     },
     {
       "key": "tagline",
       "label": "Accroche courte",
       "type": "text",
       "default_value": "Des services simples, rapides et accessibles.",
-      "site_field": "tagline"
+      "required": false
     },
     {
       "key": "primary",
@@ -44,15 +47,13 @@
       "key": "contact_email",
       "label": "Email de contact",
       "type": "email",
-      "default_value": "contact@example.com",
-      "site_var": "email"
+      "default_value": "contact@example.com"
     },
     {
       "key": "whatsapp",
       "label": "Numéro WhatsApp",
-      "type": "phone",
-      "default_value": "+221770000000",
-      "site_var": "whatsapp"
+      "type": "text",
+      "default_value": "+221770000000"
     }
   ],
   "theme_tokens": {
@@ -65,15 +66,17 @@
   },
   "site_settings": {
     "branding": {
-      "site_name": "Ma Boutique",
-      "tagline": "Des services simples, rapides et accessibles.",
-      "theme_color": "#0f766e"
+      "site_name": "{{param.brand_name}}",
+      "tagline": "{{param.tagline}}",
+      "theme_color": "{{param.primary}}"
     },
     "variables": {
-      "email": "contact@example.com",
-      "whatsapp": "+221770000000"
+      "brand_name": "{{param.brand_name}}",
+      "email": "{{param.contact_email}}",
+      "whatsapp": "{{param.whatsapp}}"
     }
   },
+  "reserved_prefixes": [],
   "pages": [
     {
       "slug": "home",
@@ -84,8 +87,232 @@
         "data": {
           "id": "screen_root",
           "safe_area": true,
-          "style": {},
-          "children": []
+          "style": {
+            "backgroundColor": "#ffffff"
+          },
+          "children": [
+            {
+              "type": "box",
+              "data": {
+                "id": "hero_section",
+                "style": {
+                  "padding": "64px 24px",
+                  "backgroundColor": "#f8fafc",
+                  "alignItems": "center",
+                  "gap": "16px",
+                  "textAlign": "center"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "data": {
+                      "id": "hero_title",
+                      "text": "{{param.brand_name}}",
+                      "style": {
+                        "fontSize": "36px",
+                        "fontWeight": "800",
+                        "color": "#0f172a",
+                        "lineHeight": "1.15"
+                      }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "data": {
+                      "id": "hero_subtitle",
+                      "text": "{{param.tagline}}",
+                      "style": {
+                        "fontSize": "18px",
+                        "color": "#475569",
+                        "maxWidth": "620px",
+                        "lineHeight": "1.5"
+                      }
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "data": {
+                      "id": "hero_cta",
+                      "label": "Nous contacter",
+                      "style": {
+                        "backgroundColor": "{{param.primary}}",
+                        "color": "#ffffff",
+                        "padding": "12px 24px",
+                        "borderRadius": "10px",
+                        "fontWeight": "600",
+                        "marginTop": "8px"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "box",
+              "data": {
+                "id": "services_section",
+                "style": {
+                  "padding": "56px 24px",
+                  "maxWidth": "1040px",
+                  "margin": "0 auto",
+                  "gap": "24px"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "data": {
+                      "id": "services_heading",
+                      "text": "Nos services",
+                      "style": {
+                        "fontSize": "26px",
+                        "fontWeight": "700",
+                        "color": "#0f172a",
+                        "textAlign": "center"
+                      }
+                    }
+                  },
+                  {
+                    "type": "box",
+                    "data": {
+                      "id": "services_grid",
+                      "style": {
+                        "display": "grid",
+                        "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+                        "gap": "16px"
+                      },
+                      "children": [
+                        {
+                          "type": "box",
+                          "data": {
+                            "id": "service_card_1",
+                            "style": {
+                              "padding": "24px",
+                              "borderRadius": "12px",
+                              "border": "1px solid #e2e8f0",
+                              "backgroundColor": "#ffffff",
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_1_title",
+                                  "text": "Qualité garantie",
+                                  "style": { "fontSize": "18px", "fontWeight": "700", "color": "#0f172a" }
+                                }
+                              },
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_1_desc",
+                                  "text": "Des produits et prestations soigneusement sélectionnés pour répondre à vos besoins.",
+                                  "style": { "fontSize": "14px", "color": "#475569", "lineHeight": "1.5" }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "box",
+                          "data": {
+                            "id": "service_card_2",
+                            "style": {
+                              "padding": "24px",
+                              "borderRadius": "12px",
+                              "border": "1px solid #e2e8f0",
+                              "backgroundColor": "#ffffff",
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_2_title",
+                                  "text": "Accompagnement rapide",
+                                  "style": { "fontSize": "18px", "fontWeight": "700", "color": "#0f172a" }
+                                }
+                              },
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_2_desc",
+                                  "text": "Une équipe disponible par email ou WhatsApp pour vous conseiller à chaque étape.",
+                                  "style": { "fontSize": "14px", "color": "#475569", "lineHeight": "1.5" }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "box",
+                          "data": {
+                            "id": "service_card_3",
+                            "style": {
+                              "padding": "24px",
+                              "borderRadius": "12px",
+                              "border": "1px solid #e2e8f0",
+                              "backgroundColor": "#ffffff",
+                              "gap": "8px"
+                            },
+                            "children": [
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_3_title",
+                                  "text": "Tarifs transparents",
+                                  "style": { "fontSize": "18px", "fontWeight": "700", "color": "#0f172a" }
+                                }
+                              },
+                              {
+                                "type": "text",
+                                "data": {
+                                  "id": "service_3_desc",
+                                  "text": "Des offres claires, sans frais cachés, adaptées aux particuliers comme aux professionnels.",
+                                  "style": { "fontSize": "14px", "color": "#475569", "lineHeight": "1.5" }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "box",
+              "data": {
+                "id": "contact_section",
+                "style": {
+                  "padding": "48px 24px",
+                  "backgroundColor": "#0f172a",
+                  "color": "#ffffff",
+                  "alignItems": "center",
+                  "textAlign": "center",
+                  "gap": "12px"
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "data": {
+                      "id": "contact_heading",
+                      "text": "Parlons de votre projet",
+                      "style": { "fontSize": "24px", "fontWeight": "700", "color": "#ffffff" }
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "data": {
+                      "id": "contact_info",
+                      "text": "Email : {{param.contact_email}} · WhatsApp : {{param.whatsapp}}",
+                      "style": { "fontSize": "15px", "color": "#cbd5e1" }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     }
@@ -98,10 +325,14 @@
       "priority": 100,
       "query_match": {},
       "seo_meta": {
-        "title": "{{site.name}}",
-        "description": "{{site.tagline}}"
+        "title": "{{param.brand_name}}",
+        "description": "{{param.tagline}}"
       },
       "enabled": true
     }
-  ]
+  ],
+  "collections": [],
+  "plugins": [],
+  "assets": [],
+  "goals": []
 }

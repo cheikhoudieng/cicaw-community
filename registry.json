@@ -68,8 +68,8 @@
     {
       "slug": "starter-vitrine",
       "name": "Vitrine Essentielle",
-      "description": "Modèle de site vitrine épuré prêt à personnaliser (accueil, services, contact et variables globales).",
-      "version": "1.0.0",
+      "description": "Modèle de site vitrine épuré prêt à installer (hero, services, contact et pied de page) avec paramètres personnalisables.",
+      "version": "1.1.0",
       "category": "business",
       "path": "templates/starter-vitrine",
       "manifest": "templates/starter-vitrine/template.json",
