@@ -2,8 +2,8 @@
   "slug": "boutique-pro-ui",
   "id": "community/boutique-pro-ui",
   "name": "Boutique Pro UI (E-commerce)",
-  "description": "Boutique e-commerce éditoriale native-esm : photographie produit, icônes vectorielles, catalogue filtrable, aperçu rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.",
-  "version": "1.1.0",
+  "description": "Boutique e-commerce éditoriale native-esm compatible Collections, Goals, SPA navigate, @container responsive, photographie produit, icônes SVG, panier persistant, code promo et commande WhatsApp.",
+  "version": "1.2.0",
   "category": "commerce",
   "runtime": "native-esm",
   "visibility": "private",
@@ -15,7 +15,7 @@
   },
   "capabilities": {
     "state": { "read": [], "write": [] },
-    "actions": { "emit": ["navigate", "toast"] },
+    "actions": { "emit": ["navigate", "toast", "track_goal"] },
     "network": { "allowedHosts": [] }
   }
 }

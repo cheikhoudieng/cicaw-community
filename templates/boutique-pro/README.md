@@ -1,50 +1,23 @@
-# Boutique Pro — E-commerce Complet (`boutique-pro`)
+# Boutique Pro — E-commerce Éditorial (`boutique-pro`)
 
-Modèle e-commerce autonome et hautement personnalisable pour **Cicaw SDUI**, livré avec son plugin UI privé (`community/boutique-pro-ui`) qui ne nécessite aucun composant natif.
+Modèle e-commerce complet, éditorial et autonome pour **Cicaw SDUI**, conforme aux standards `cicaw-template-author`, `cicaw-plugin-author` et `cicaw-ui-craft`. Livré avec son plugin UI privé (`community/boutique-pro-ui`) qui ne nécessite aucun composant natif.
 
 ## Fonctionnalités incluses
 
-- **Barre d'annonce promotionnelle** fermable avec badge personnalisable
-- **Header sticky** avec navigation, recherche en direct et bouton panier avec compteur
-- **Hero bannière** personnalisable (badge, titre, sous-titre, double CTA, image optionnelle, indicateurs de confiance)
-- **Bloc de réassurance** (livraison, paiement Wave / Orange Money / CB / espèces, retours 14j, support WhatsApp)
-- **Catalogue interactif** : filtres par catégorie, recherche instantanée, tri (populaires, prix croissant/décroissant, mieux notés)
-- **Fiche produit en aperçu rapide** avec sélection de variante (taille/couleur) et quantité
-- **Panier latéral persistant** (`localStorage`) :
-  - barre de progression vers la **livraison gratuite**
-  - gestion des quantités et suppression
-  - **code promo** configurable (ex. `BIENVENUE10`)
-  - **formulaire de commande** avec référence générée (`CMD-XXXXXX`)
-  - **commande directe via WhatsApp** avec récapitulatif complet pré-rempli
-- **Bannière promotionnelle** avec bouton d'application directe du code promo au panier
-- **Avis clients** vérifiés
-- **FAQ accordéon** accessible (`aria-expanded`)
-- **Inscription newsletter** avec confirmation instantanée
-- **Footer complet** avec badges de paiement, liens et contact
-- **Bouton WhatsApp flottant** désactivable
-- **Thème clair / sombre** et personnalisation complète des couleurs `--cw-*`
+- **Collections intégrées** (`included_sections.collections_schema` + `collections_data`) :
+  - `products` (public) — catalogue avec 8 pièces démo, prix, prix barré, variantes, photo HTTPS
+  - `reviews` (public) — 3 avis clients vérifiés
+  - `faqs` (public) — 4 questions fréquentes
+  - `orders` (`public_append` + `public_guard`) — enregistrement direct des commandes
+  - `newsletter` (`public_append` + `public_guard`) — enregistrement des inscriptions
+- **Objectifs de conversion** (`goals[]`) : `add_to_cart`, `checkout_submit`, `whatsapp_click`, `newsletter_signup`
+- **Design éditorial sans clichés** : palette chaude (`#FAF9F6`, `#F2F0EB`, `#141413`, `#8C5A3C`), typographie serif + sans-serif, photographies réelles, icônes SVG vectorielles uniformes, mode sombre obsidienne
+- **Responsive Studio + Mobile** : `@container` + `@media` et respect de `prefers-reduced-motion`
+- **Accessibilité** : landmarks `<header>`, `<main>`, `<section>`, `<article>`, `<footer>`, `aria-expanded`, `aria-label`
+- **Couverture 16:10** : `preview_image_url` (`1280×800`) prête pour `/start` et la galerie
+- **Pages & routes** : `/` (`home`), `/catalogue` (`catalogue`), `/faq` (`faq`)
+- **Panier latéral persistant** (`localStorage`) : progression livraison gratuite, code promo configurable (`BIENVENUE10`), formulaire de commande (`CMD-XXXXXX`), commande directe via WhatsApp
 
-## Pages & routes incluses
+## Paramètres personnalisables
 
-- `/` (`home`) — Boutique complète
-- `/catalogue` (`catalogue`) — Vue centrée catalogue & filtres
-- `/faq` (`faq`) — Vue aide & questions fréquentes
-
-## Paramètres personnalisables à l'installation
-
-- `brand_name`, `tagline`, `city`
-- `theme_mode` (`light` ou `dark`), `primary`, `accent`
-- `currency` (`FCFA`, `EUR`, `USD`, etc.)
-- `announcement_text`, `hero_title`, `hero_subtitle`
-- `promo_code`, `promo_percent`
-- `shipping_fee`, `free_shipping_threshold`
-- `contact_email`, `whatsapp`
-
-## Personnalisation avancée via Studio
-
-Chaque section expose un `data-cicaw-part` (`announcement`, `header`, `hero`, `trust`, `catalog`, `promo`, `reviews`, `faq`, `newsletter`, `footer`) ainsi qu'un slot `extra` (`data-cicaw-slot="extra"`).
-
-Vous pouvez aussi remplacer le catalogue, les avis et la FAQ directement depuis les props JSON du composant :
-- `productsJson` : tableau JSON de produits (`{ id, name, category, price, compareAt, badge, rating, reviews, variants, description, image, tone }`)
-- `reviewsJson` : tableau JSON d'avis (`{ name, city, rating, text }`)
-- `faqsJson` : tableau JSON de FAQ (`{ q, a }`)
+`brand_name`, `tagline`, `theme_mode` (`light` / `dark`), `primary`, `accent`, `currency`, `announcement_text`, `hero_title`, `hero_subtitle`, `promo_code`, `promo_percent`, `shipping_fee`, `free_shipping_threshold`, `contact_email`, `whatsapp`, `city`.

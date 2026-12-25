@@ -299,6 +299,8 @@ const STYLES = `
     font-size: 15px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    container-type: inline-size;
+    overflow-x: clip;
   }
   .cw-bp-root *, .cw-bp-root *::before, .cw-bp-root *::after {
     box-sizing: border-box;
@@ -1364,6 +1366,44 @@ const STYLES = `
     .cw-bp-form-grid { grid-template-columns: 1fr; }
     .cw-bp-modal { padding: 22px 18px; }
   }
+  /* Container queries so Cicaw Studio mobile preview adapts accurately */
+  @container (max-width: 1080px) {
+    .cw-bp-grid { grid-template-columns: repeat(3, 1fr); }
+    .cw-bp-hero__copy { padding: 48px 32px; }
+    .cw-bp-trust__grid { grid-template-columns: repeat(2, 1fr); }
+    .cw-bp-footer__grid { grid-template-columns: 1fr 1fr; }
+    .cw-bp-faq-layout { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @container (max-width: 820px) {
+    .cw-bp-container { padding: 0 20px; }
+    .cw-bp-header__inner { grid-template-columns: auto 1fr auto; }
+    .cw-bp-nav { display: none; }
+    .cw-bp-search-inline { display: none; }
+    .cw-bp-brand { text-align: left; font-size: 21px; }
+    .cw-bp-hero__grid { grid-template-columns: 1fr; min-height: auto; }
+    .cw-bp-hero__copy { padding: 44px 20px; }
+    .cw-bp-hero__media { min-height: 360px; }
+    .cw-bp-promo { grid-template-columns: 1fr; }
+    .cw-bp-promo__main { padding: 36px 24px; }
+    .cw-bp-promo__side { border-left: 0; border-top: 1px solid var(--bp-border); padding: 28px 24px; }
+    .cw-bp-reviews { grid-template-columns: 1fr; gap: 28px; }
+    .cw-bp-qv-grid { grid-template-columns: 1fr; }
+  }
+  @container (max-width: 600px) {
+    .cw-bp-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+    .cw-bp-card__quickbar { display: none; }
+    .cw-bp-card__meta { flex-direction: column; gap: 2px; }
+    .cw-bp-trust__grid { grid-template-columns: 1fr; gap: 16px; }
+    .cw-bp-footer__grid { grid-template-columns: 1fr; }
+    .cw-bp-form-grid { grid-template-columns: 1fr; }
+    .cw-bp-modal { padding: 22px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cw-bp-root *, .cw-bp-root *::before, .cw-bp-root *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 `;
 
 export default {
@@ -1371,12 +1411,12 @@ export default {
   id: 'community/boutique-pro-ui',
   name: 'Boutique Pro UI (E-commerce)',
   description:
-    'Boutique e-commerce éditoriale native-esm : photographie produit, icônes vectorielles, catalogue filtrable, aperçu rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ et newsletter.',
-  version: '1.1.0',
+    'Boutique e-commerce éditoriale native-esm compatible Collections, Goals, SPA navigate, @container responsive, photographie produit, icônes SVG, panier persistant, code promo et commande WhatsApp.',
+  version: '1.2.0',
   styles: STYLES,
   capabilities: {
     state: { read: [], write: [] },
-    actions: { emit: ['navigate', 'toast'] },
+    actions: { emit: ['navigate', 'toast', 'track_goal'] },
     network: { allowedHosts: [] },
   },
   components: {
@@ -1384,7 +1424,7 @@ export default {
       runtime: 'native-esm',
       label: 'Boutique Pro (Complète)',
       description:
-        'Boutique e-commerce éditoriale hautement personnalisable (catalogue, recherche, filtres, aperçu rapide, panier persistant, code promo, commande WhatsApp, avis, FAQ, newsletter).',
+        'Boutique e-commerce éditoriale hautement personnalisable (Collections products/reviews/faqs/orders/newsletter, Goals, catalogue filtrable, aperçu rapide, panier persistant, code promo, WhatsApp).',
       category: 'Commerce',
       slots: ['extra'],
       styleParts: ['announcement', 'header', 'hero', 'trust', 'catalog', 'promo', 'reviews', 'faq', 'newsletter', 'footer'],
@@ -1413,7 +1453,7 @@ export default {
         { name: 'promoPercent', label: 'Pourcentage remise code promo', type: 'number', default: 10 },
         { name: 'shippingFee', label: 'Frais de livraison standard', type: 'number', default: 2000 },
         { name: 'freeShippingThreshold', label: 'Seuil livraison gratuite', type: 'number', default: 50000 },
-        { name: 'contactEmail', label: 'Email de contact', type: 'string', default: 'bonjour@maisonteranga.com' },
+        { name: 'contactEmail', label: 'Email de contact', type: 'string', default: 'contact@example.com' },
         { name: 'whatsapp', label: 'Numéro WhatsApp', type: 'string', default: '+221770000000' },
         { name: 'city', label: 'Ville / Adresse', type: 'string', default: 'Almadies, Dakar' },
         { name: 'showAnnouncement', label: 'Afficher barre d’annonce', type: 'boolean', default: true },
@@ -1431,6 +1471,7 @@ export default {
       mount(rootEl, ctx) {
         let latestCtx = ctx;
         const storageKey = 'cw_bp_cart_v1';
+        let destroyed = false;
         let state = {
           category: 'Tous',
           search: '',
@@ -1442,6 +1483,9 @@ export default {
           quickViewVariant: '',
           quickViewQty: 1,
           openFaqIndex: 0,
+          colProducts: null,
+          colReviews: null,
+          colFaqs: null,
         };
         let toastTimer = null;
 
@@ -1460,18 +1504,77 @@ export default {
 
         const getProps = () => latestCtx?.props || {};
         const getProducts = () => {
+          if (state.colProducts && state.colProducts.length) return state.colProducts;
           const parsed = safeJsonParse(getProps().productsJson, null);
           return parsed && parsed.length ? parsed : DEFAULT_PRODUCTS;
         };
         const getReviews = () => {
+          if (state.colReviews && state.colReviews.length) return state.colReviews;
           const parsed = safeJsonParse(getProps().reviewsJson, null);
           return parsed && parsed.length ? parsed : DEFAULT_REVIEWS;
         };
         const getFaqs = () => {
+          if (state.colFaqs && state.colFaqs.length) return state.colFaqs;
           const parsed = safeJsonParse(getProps().faqsJson, null);
           return parsed && parsed.length ? parsed : DEFAULT_FAQS;
         };
         const getCurrency = () => String(getProps().currency || 'FCFA');
+
+        const loadCollections = async () => {
+          const client = latestCtx?.collections;
+          if (!client || typeof client.list !== 'function') return;
+          try {
+            const [pRes, rRes, fRes] = await Promise.all([
+              client.list('products', { page: 1, perPage: 48, sort: 'sort_order' }).catch(() => null),
+              client.list('reviews', { page: 1, perPage: 12, sort: 'sort_order' }).catch(() => null),
+              client.list('faqs', { page: 1, perPage: 20, sort: 'sort_order' }).catch(() => null),
+            ]);
+            if (destroyed) return;
+            if (pRes && Array.isArray(pRes.items) && pRes.items.length) {
+              state.colProducts = pRes.items.map((item) => {
+                const d = item.data || {};
+                const rawVariants = d.variants;
+                const variants = Array.isArray(rawVariants)
+                  ? rawVariants
+                  : typeof rawVariants === 'string' && rawVariants.trim()
+                    ? rawVariants.split(',').map((v) => v.trim()).filter(Boolean)
+                    : [];
+                return {
+                  id: item.slug || item.id,
+                  name: d.title || d.name || item.slug,
+                  category: d.category || 'Collection',
+                  price: Number(d.price) || 0,
+                  compareAt: Number(d.compare_at || d.compareAt) || 0,
+                  badge: d.badge || '',
+                  rating: Number(d.rating) || 4.8,
+                  reviews: Number(d.reviews) || 0,
+                  variants,
+                  description: d.summary || d.description || '',
+                  image: d.image || '',
+                };
+              });
+            }
+            if (rRes && Array.isArray(rRes.items) && rRes.items.length) {
+              state.colReviews = rRes.items.map((item) => ({
+                name: item.data?.name || 'Client',
+                city: item.data?.city || '',
+                rating: Number(item.data?.rating) || 5,
+                text: item.data?.text || '',
+              }));
+            }
+            if (fRes && Array.isArray(fRes.items) && fRes.items.length) {
+              state.colFaqs = fRes.items.map((item) => ({
+                q: item.data?.question || item.data?.q || '',
+                a: item.data?.answer || item.data?.a || '',
+              }));
+            }
+            renderCatalog();
+            renderReviews();
+            renderFaq();
+          } catch {
+            // keep graceful prop / default fallbacks
+          }
+        };
 
         const getTotals = () => {
           const p = getProps();
@@ -1509,6 +1612,7 @@ export default {
           updateCartBadge();
           showToast(`Ajouté — ${product.name}`);
           latestCtx?.emit?.('onAddToCart', { id: product.id, name: product.name, variant: v, qty });
+          latestCtx?.trackGoal?.('add_to_cart', { value: (Number(product.price) || 0) * qty });
         };
 
         // --- Announcement ---
@@ -1694,14 +1798,28 @@ export default {
         const nlBtn = el('button', '', { type: 'submit', text: 'S’inscrire' });
         nlForm.append(nlInput, nlBtn);
         const nlFeedback = el('div', 'cw-bp-feedback', { hidden: '' });
-        nlForm.addEventListener('submit', (ev) => {
+        nlForm.addEventListener('submit', async (ev) => {
           ev.preventDefault();
           const email = nlInput.value.trim();
           if (!email) return;
-          nlFeedback.textContent = `Merci, ${email} est bien enregistré.`;
-          nlFeedback.hidden = false;
-          nlInput.value = '';
-          latestCtx?.emit?.('onNewsletterSubmit', { email });
+          nlBtn.disabled = true;
+          try {
+            if (typeof latestCtx?.collections?.append === 'function') {
+              await latestCtx.collections.append('newsletter', { email });
+            }
+            nlFeedback.style.color = 'var(--bp-accent)';
+            nlFeedback.textContent = `Merci, ${email} est bien enregistré.`;
+            nlFeedback.hidden = false;
+            nlInput.value = '';
+            latestCtx?.emit?.('onNewsletterSubmit', { email });
+            latestCtx?.trackGoal?.('newsletter_signup', { value: 0 });
+          } catch (err) {
+            nlFeedback.style.color = '#b91c1c';
+            nlFeedback.textContent = err?.message || 'Erreur lors de l’inscription.';
+            nlFeedback.hidden = false;
+          } finally {
+            nlBtn.disabled = false;
+          }
         });
         nlBox.append(nlForm, nlFeedback);
         nlContainer.append(nlBox);
@@ -1874,9 +1992,8 @@ export default {
         coModal.append(coClose, coTitle, coSub, coForm, coDone);
         coOverlay.append(coModal);
 
-        root.append(
-          announcement,
-          header,
+        const mainEl = el('main', 'cw-bp-main');
+        mainEl.append(
           hero,
           trust,
           catalog,
@@ -1884,7 +2001,13 @@ export default {
           reviewsSection,
           faqSection,
           newsletterSection,
-          slotEl,
+          slotEl
+        );
+
+        root.append(
+          announcement,
+          header,
+          mainEl,
           footer,
           waFloat,
           cartOverlay,
@@ -2269,8 +2392,9 @@ export default {
           const url = buildWhatsappOrderUrl(null);
           if (url !== '#contact') window.open(url, '_blank', 'noopener,noreferrer');
           latestCtx?.emit?.('onCheckout', { method: 'whatsapp', items: state.cart });
+          latestCtx?.trackGoal?.('whatsapp_click', { value: getTotals().total });
         };
-        const onCheckoutSubmit = (ev) => {
+        const onCheckoutSubmit = async (ev) => {
           ev.preventDefault();
           const info = {
             name: fName.inp.value.trim(),
@@ -2279,8 +2403,31 @@ export default {
             address: fAddress.inp.value.trim(),
             payment: fPay.value,
           };
+          const totals = getTotals();
           const waUrl = buildWhatsappOrderUrl(info);
           const orderRef = `CMD-${Date.now().toString().slice(-6)}`;
+          coConfirm.disabled = true;
+          try {
+            if (typeof latestCtx?.collections?.append === 'function') {
+              await latestCtx.collections.append('orders', {
+                order_ref: orderRef,
+                customer_name: info.name,
+                phone: info.phone,
+                city: info.city,
+                address: info.address,
+                payment_method: info.payment,
+                total: totals.total,
+                currency: getCurrency(),
+                items_summary: state.cart.map((it) => `${it.qty}x ${it.name} (${it.variant})`).join(', '),
+              });
+            }
+          } catch (err) {
+            coConfirm.disabled = false;
+            showToast(err?.message || 'Erreur lors de l’enregistrement de la commande');
+            return;
+          } finally {
+            coConfirm.disabled = false;
+          }
           coForm.hidden = true;
           coDone.hidden = false;
           const checkWrap = el('div', '', {
@@ -2305,11 +2452,15 @@ export default {
             }),
             waConfirmLink
           );
-          latestCtx?.emit?.('onCheckout', { orderRef, customer: info, items: state.cart });
+          latestCtx?.emit?.('onCheckout', { orderRef, customer: info, items: state.cart, total: totals.total });
+          latestCtx?.trackGoal?.('checkout_submit', { value: totals.total, eventId: orderRef });
           state.cart = [];
           state.promoApplied = false;
           saveCart(storageKey, state.cart);
           renderCart();
+        };
+        const onWaFloatClick = () => {
+          latestCtx?.trackGoal?.('whatsapp_click', { value: 0 });
         };
         const onKeyDown = (ev) => {
           if (ev.key === 'Escape') {
@@ -2339,6 +2490,7 @@ export default {
         promoApply.addEventListener('click', onPromoApply);
         checkoutBtn.addEventListener('click', onCheckoutOpen);
         waOrderBtn.addEventListener('click', onWaOrder);
+        waFloat.addEventListener('click', onWaFloatClick);
         coForm.addEventListener('submit', onCheckoutSubmit);
         window.addEventListener('keydown', onKeyDown);
 
@@ -2376,7 +2528,7 @@ export default {
           promoDesc.textContent = String(p.promoDesc || 'Renseignez le code dans votre panier avant de confirmer la livraison.');
           promoCodeEl.textContent = code;
 
-          const email = String(p.contactEmail || 'bonjour@maisonteranga.com').trim();
+          const email = String(p.contactEmail || 'contact@example.com').trim();
           fEmailLink.textContent = email;
           fEmailLink.href = `mailto:${email}`;
 
@@ -2405,12 +2557,14 @@ export default {
         };
 
         sync(ctx);
+        loadCollections();
 
         return {
           update(nextCtx) {
             sync(nextCtx);
           },
           destroy() {
+            destroyed = true;
             if (toastTimer) clearTimeout(toastTimer);
             searchInput.removeEventListener('input', onSearch);
             sortSelect.removeEventListener('change', onSort);
@@ -2420,6 +2574,7 @@ export default {
             promoApply.removeEventListener('click', onPromoApply);
             checkoutBtn.removeEventListener('click', onCheckoutOpen);
             waOrderBtn.removeEventListener('click', onWaOrder);
+            waFloat.removeEventListener('click', onWaFloatClick);
             coForm.removeEventListener('submit', onCheckoutSubmit);
             window.removeEventListener('keydown', onKeyDown);
           },
