@@ -1,0 +1,107 @@
+{
+  "slug": "starter-vitrine",
+  "name": "Vitrine Essentielle",
+  "description": "Modèle de site vitrine épuré prêt à personnaliser (accueil, services, contact et variables globales).",
+  "version": "1.0.0",
+  "category": "business",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "included_sections": {
+    "pages": true,
+    "routes": true,
+    "theme_and_branding": true,
+    "collections_schema": false,
+    "collections_data": false,
+    "plugins_and_media": false,
+    "goals": false
+  },
+  "parameters": [
+    {
+      "key": "site_name",
+      "label": "Nom de votre activité",
+      "type": "text",
+      "default_value": "Ma Boutique",
+      "required": true,
+      "site_field": "site_name"
+    },
+    {
+      "key": "tagline",
+      "label": "Accroche courte",
+      "type": "text",
+      "default_value": "Des services simples, rapides et accessibles.",
+      "site_field": "tagline"
+    },
+    {
+      "key": "primary",
+      "label": "Couleur principale",
+      "type": "color",
+      "default_value": "#0f766e",
+      "theme_token": "primary"
+    },
+    {
+      "key": "contact_email",
+      "label": "Email de contact",
+      "type": "email",
+      "default_value": "contact@example.com",
+      "site_var": "email"
+    },
+    {
+      "key": "whatsapp",
+      "label": "Numéro WhatsApp",
+      "type": "phone",
+      "default_value": "+221770000000",
+      "site_var": "whatsapp"
+    }
+  ],
+  "theme_tokens": {
+    "primary": "#0f766e",
+    "primary_fg": "#ffffff",
+    "bg": "#ffffff",
+    "surface": "#f8fafc",
+    "text": "#0f172a",
+    "radius": "12px"
+  },
+  "site_settings": {
+    "branding": {
+      "site_name": "Ma Boutique",
+      "tagline": "Des services simples, rapides et accessibles.",
+      "theme_color": "#0f766e"
+    },
+    "variables": {
+      "email": "contact@example.com",
+      "whatsapp": "+221770000000"
+    }
+  },
+  "pages": [
+    {
+      "slug": "home",
+      "name": "Accueil",
+      "status": "published",
+      "tree": {
+        "type": "screen",
+        "data": {
+          "id": "screen_root",
+          "safe_area": true,
+          "style": {},
+          "children": []
+        }
+      }
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "/",
+      "project_slug": "home",
+      "branch_name": "main",
+      "priority": 100,
+      "query_match": {},
+      "seo_meta": {
+        "title": "{{site.name}}",
+        "description": "{{site.tagline}}"
+      },
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "example-promo-banner",
+  "id": "community/example-promo-banner",
+  "name": "Bannière Promo",
+  "description": "Bannière promotionnelle native-esm responsive, compatible thèmes clair/sombre, slots et styleParts Studio.",
+  "version": "1.0.0",
+  "category": "ui",
+  "runtime": "native-esm",
+  "entry": "plugin.js",
+  "author": {
+    "name": "Cicaw Community",
+    "github": "cheikhoudieng"
+  },
+  "capabilities": {
+    "state": { "read": [], "write": [] },
+    "actions": { "emit": ["navigate", "toast"] },
+    "network": { "allowedHosts": [] }
+  }
+}

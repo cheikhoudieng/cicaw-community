@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "Cicaw Community Registry",
+  "updatedAt": "2026-12-25",
+  "plugins": [
+    {
+      "slug": "example-promo-banner",
+      "id": "community/example-promo-banner",
+      "name": "Bannière Promo",
+      "description": "Bannière promotionnelle native-esm responsive, compatible thèmes clair/sombre, slots et styleParts Studio.",
+      "version": "1.0.0",
+      "category": "ui",
+      "runtime": "native-esm",
+      "path": "plugins/example-promo-banner",
+      "entry": "plugins/example-promo-banner/plugin.js",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "slug": "starter-vitrine",
+      "name": "Vitrine Essentielle",
+      "description": "Modèle de site vitrine épuré prêt à personnaliser (accueil, services, contact et variables globales).",
+      "version": "1.0.0",
+      "category": "business",
+      "path": "templates/starter-vitrine",
+      "manifest": "templates/starter-vitrine/template.json",
+      "author": {
+        "name": "Cicaw Community",
+        "github": "cheikhoudieng"
+      }
+    }
+  ]
+}

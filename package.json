@@ -1,0 +1,10 @@
+{
+  "name": "cicaw-community",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Community plugins and workspace templates registry for Cicaw SDUI",
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}

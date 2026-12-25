@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+const FORBIDDEN_PATTERNS = [
+  /\beval\s*\(/,
+  /\bnew\s+Function\s*\(/,
+  /\bBroadcastChannel\b/,
+  /\bindexedDB\b/,
+  /\bXMLHttpRequest\b/,
+  /\bimportScripts\b/,
+];
+
+function readJson(relPath) {
+  const full = resolve(ROOT, relPath);
+  assert.ok(existsSync(full), `Fichier manquant : ${relPath}`);
+  return JSON.parse(readFileSync(full, 'utf8'));
+}
+
+const registry = readJson('registry.json');
+assert.equal(registry.schemaVersion, 1, 'registry.schemaVersion doit être 1');
+assert.ok(Array.isArray(registry.plugins), 'registry.plugins doit être un tableau');
+assert.ok(Array.isArray(registry.templates), 'registry.templates doit être un tableau');
+
+const seenPlugins = new Set();
+for (const entry of registry.plugins) {
+  assert.match(entry.slug, SLUG_RE, `Slug plugin invalide : ${entry.slug}`);
+  assert.ok(!seenPlugins.has(entry.slug), `Slug plugin dupliqué : ${entry.slug}`);
+  seenPlugins.add(entry.slug);
+  assert.match(entry.version, SEMVER_RE, `Version semver invalide pour plugin ${entry.slug}`);
+
+  const metaPath = `${entry.path}/meta.json`;
+  const meta = readJson(metaPath);
+  assert.equal(meta.slug, entry.slug, `meta.slug mismatch pour ${entry.slug}`);
+  assert.equal(meta.id, entry.id, `meta.id mismatch pour ${entry.slug}`);
+  assert.equal(meta.version, entry.version, `meta.version mismatch pour ${entry.slug}`);
+
+  const entryFull = resolve(ROOT, entry.entry);
+  assert.ok(existsSync(entryFull), `Point d'entrée manquant : ${entry.entry}`);
+  const code = readFileSync(entryFull, 'utf8');
+  for (const rx of FORBIDDEN_PATTERNS) {
+    assert.ok(!rx.test(code), `Pattern interdit (${rx}) détecté dans ${entry.entry}`);
+  }
+
+  const mod = await import(pathToFileURL(entryFull).href);
+  const manifest = mod.default;
+  assert.ok(manifest && typeof manifest === 'object', `${entry.entry} doit exporter un objet default`);
+  assert.equal(manifest.manifestVersion, 1, `${entry.entry}: manifestVersion doit être 1`);
+  assert.equal(manifest.id, entry.id, `${entry.entry}: manifest.id doit correspondre à registry.json`);
+  assert.equal(manifest.version, entry.version, `${entry.entry}: manifest.version doit correspondre à registry.json`);
+  console.log(`PASS plugin ${entry.slug}@${entry.version}`);
+}
+
+const seenTemplates = new Set();
+for (const entry of registry.templates) {
+  assert.match(entry.slug, SLUG_RE, `Slug template invalide : ${entry.slug}`);
+  assert.ok(!seenTemplates.has(entry.slug), `Slug template dupliqué : ${entry.slug}`);
+  seenTemplates.add(entry.slug);
+  assert.match(entry.version, SEMVER_RE, `Version semver invalide pour template ${entry.slug}`);
+
+  const tpl = readJson(entry.manifest);
+  assert.equal(tpl.slug, entry.slug, `template.slug mismatch pour ${entry.slug}`);
+  assert.equal(tpl.version, entry.version, `template.version mismatch pour ${entry.slug}`);
+  assert.ok(tpl.included_sections && typeof tpl.included_sections === 'object', `included_sections manquant dans ${entry.slug}`);
+  assert.ok(Array.isArray(tpl.parameters), `parameters doit être un tableau dans ${entry.slug}`);
+  console.log(`PASS template ${entry.slug}@${entry.version}`);
+}
+
+console.log(`OK — ${registry.plugins.length} plugin(s), ${registry.templates.length} template(s) validés.`);
